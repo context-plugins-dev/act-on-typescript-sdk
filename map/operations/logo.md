@@ -8,14 +8,14 @@ Accessor: `client.logo` · Source: `src/resources/logo.ts` · 5 operations · Re
 
 ### addALogo
 
-- **Signature**: `addALogo(request?: Logo.AddALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponse1, Logo.AddALogoError>`
+- **Signature**: `addALogo(request?: Logo.AddALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponseWithStatus, Logo.AddALogoError>`
 - **Wire**: `POST /api/1/logo`
 - **Auth**: `sec0`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1LogoResponse1`
+- **Returns**: `Api1LogoResponseWithStatus`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Logo.AddALogoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Logo400Error1"` [400] `Api1Logo400Error1` · `"api1Logo422Error1"` [422] `Api1Logo422Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Logo400ErrorModel"` [400] `Api1Logo400ErrorModel` · `"api1Logo422ErrorAddALogo"` [422] `Api1Logo422ErrorAddALogo` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Logo.AddALogoRequest` (1):
 
@@ -26,20 +26,20 @@ Accessor: `client.logo` · Source: `src/resources/logo.ts` · 5 operations · Re
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1LogoRequest` | `api1LogoRequestSchema` | `src/models/api1-logo-request.ts` |
-| `Api1LogoResponse1` | `api1LogoResponse1Schema` | `src/models/api1-logo-response1.ts` |
-| `Api1Logo400Error1` | `api1Logo400Error1Schema` | `src/models/api1-logo400-error1.ts` |
-| `Api1Logo422Error1` | `api1Logo422Error1Schema` | `src/models/api1-logo422-error1.ts` |
+| `Api1LogoResponseWithStatus` | `api1LogoResponseWithStatusSchema` | `src/models/api1-logo-response-with-status.ts` |
+| `Api1Logo400ErrorModel` | `api1Logo400ErrorModelSchema` | `src/models/api1-logo400-error-model.ts` |
+| `Api1Logo422ErrorAddALogo` | `api1Logo422ErrorAddALogoSchema` | `src/models/api1-logo422-error-add-alogo.ts` |
 
 ### deleteALogo
 
-- **Signature**: `deleteALogo(request: Logo.DeleteALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponse4, Logo.DeleteALogoError>`
+- **Signature**: `deleteALogo(request: Logo.DeleteALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponseDeleteALogo, Logo.DeleteALogoError>`
 - **Wire**: `DELETE /api/1/logo/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1LogoResponse4`
+- **Returns**: `Api1LogoResponseDeleteALogo`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Logo.DeleteALogoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Logo404Error1"` [404] `Api1Logo404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Logo404ErrorModel"` [404] `Api1Logo404ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Logo.DeleteALogoRequest` (1):
 
@@ -49,18 +49,18 @@ Accessor: `client.logo` · Source: `src/resources/logo.ts` · 5 operations · Re
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1LogoResponse4` | `api1LogoResponse4Schema` | `src/models/api1-logo-response4.ts` |
-| `Api1Logo404Error1` | `api1Logo404Error1Schema` | `src/models/api1-logo404-error1.ts` |
+| `Api1LogoResponseDeleteALogo` | `api1LogoResponseDeleteALogoSchema` | `src/models/api1-logo-response-delete-alogo.ts` |
+| `Api1Logo404ErrorModel` | `api1Logo404ErrorModelSchema` | `src/models/api1-logo404-error-model.ts` |
 
 ### getALogo
 
-- **Signature**: `getALogo(request: Logo.GetALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponse2, Logo.GetALogoError>`
+- **Signature**: `getALogo(request: Logo.GetALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponseGetALogo, Logo.GetALogoError>`
 - **Wire**: `GET /api/1/logo/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Api1LogoResponse2`
+- **Returns**: `Api1LogoResponseGetALogo`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Logo.GetALogoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Logo404Error1"` [404] `Api1Logo404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Logo404ErrorModel"` [404] `Api1Logo404ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Logo.GetALogoRequest` (1):
 
@@ -70,8 +70,8 @@ Accessor: `client.logo` · Source: `src/resources/logo.ts` · 5 operations · Re
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1LogoResponse2` | `api1LogoResponse2Schema` | `src/models/api1-logo-response2.ts` |
-| `Api1Logo404Error1` | `api1Logo404Error1Schema` | `src/models/api1-logo404-error1.ts` |
+| `Api1LogoResponseGetALogo` | `api1LogoResponseGetALogoSchema` | `src/models/api1-logo-response-get-alogo.ts` |
+| `Api1Logo404ErrorModel` | `api1Logo404ErrorModelSchema` | `src/models/api1-logo404-error-model.ts` |
 
 ### getLogoList
 
@@ -88,25 +88,25 @@ Accessor: `client.logo` · Source: `src/resources/logo.ts` · 5 operations · Re
 
 ### updateALogo
 
-- **Signature**: `updateALogo(request: Logo.UpdateALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponse1, Logo.UpdateALogoError>`
+- **Signature**: `updateALogo(request: Logo.UpdateALogoRequest, options?: RequestOptions): ApiPromise<Api1LogoResponseWithStatus, Logo.UpdateALogoError>`
 - **Wire**: `PUT /api/1/logo/{id}`
 - **Auth**: `sec0`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1LogoResponse1`
+- **Returns**: `Api1LogoResponseWithStatus`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Logo.UpdateALogoError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Logo400Error1"` [400] `Api1Logo400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Logo400ErrorModel"` [400] `Api1Logo400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Logo.UpdateALogoRequest` (2):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
 | `id` | `path` | `string` | yes |
-| `body` | `body` | `Api1LogoRequest1` | no |
+| `body` | `body` | `Api1LogoRequestUpdateALogo` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1LogoRequest1` | `api1LogoRequest1Schema` | `src/models/api1-logo-request1.ts` |
-| `Api1LogoResponse1` | `api1LogoResponse1Schema` | `src/models/api1-logo-response1.ts` |
-| `Api1Logo400Error1` | `api1Logo400Error1Schema` | `src/models/api1-logo400-error1.ts` |
+| `Api1LogoRequestUpdateALogo` | `api1LogoRequestUpdateALogoSchema` | `src/models/api1-logo-request-update-alogo.ts` |
+| `Api1LogoResponseWithStatus` | `api1LogoResponseWithStatusSchema` | `src/models/api1-logo-response-with-status.ts` |
+| `Api1Logo400ErrorModel` | `api1Logo400ErrorModelSchema` | `src/models/api1-logo400-error-model.ts` |
 

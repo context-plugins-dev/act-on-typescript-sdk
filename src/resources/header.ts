@@ -5,8 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  api1HeaderRequestAddAHeaderSchema,
+  type Api1HeaderRequestAddAHeader,
+} from "../models/api1-header-request-add-aheader.js";
 import { api1HeaderRequestSchema, type Api1HeaderRequest } from "../models/api1-header-request.js";
-import { api1HeaderRequest1Schema, type Api1HeaderRequest1 } from "../models/api1-header-request1.js";
 import type { Servers } from "../servers.js";
 
 export class Header {
@@ -49,7 +52,7 @@ export class Header {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1HeaderRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1HeaderRequestAddAHeaderSchema)),
         },
       },
       {
@@ -208,7 +211,7 @@ export class Header {
 
 export namespace Header {
   export type AddAHeaderRequest = {
-    body?: Api1HeaderRequest1;
+    body?: Api1HeaderRequestAddAHeader;
   };
 
   export type DeleteAHeaderRequest = {

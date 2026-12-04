@@ -7,11 +7,14 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { eteV1EmailResponseSchema, type EteV1EmailResponse } from "../models/ete-v1-email-response.js";
-import { eteV1Email500Error1Schema, type EteV1Email500Error1 } from "../models/ete-v1-email500-error1.js";
 import {
-  eteV1EmailResponse1Schema,
-  type EteV1EmailResponse1,
-} from "../models/unions/ete-v1-email-response1.js";
+  eteV1Email500ErrorEteRequestSchema,
+  type EteV1Email500ErrorEteRequest,
+} from "../models/ete-v1-email500-error-ete-request.js";
+import {
+  eteV1EmailResponseEteRequestSchema,
+  type EteV1EmailResponseEteRequest,
+} from "../models/unions/ete-v1-email-response-ete-request.js";
 import type { Servers } from "../servers.js";
 
 export class Ete {
@@ -71,13 +74,21 @@ export namespace Ete {
 
   export class EteRequestError extends ApiError {
     declare readonly payload:
-      | Declared<"eteV1EmailResponse1", EteV1EmailResponse1>
-      | Declared<"eteV1Email500Error1", EteV1Email500Error1>
+      | Declared<"eteV1EmailResponseEteRequest", EteV1EmailResponseEteRequest>
+      | Declared<"eteV1Email500ErrorEteRequest", EteV1Email500ErrorEteRequest>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<EteRequestError> = [
-      { on: 400, kind: "eteV1EmailResponse1", decode: { kind: "json", schema: eteV1EmailResponse1Schema } },
-      { on: 500, kind: "eteV1Email500Error1", decode: { kind: "json", schema: eteV1Email500Error1Schema } },
+      {
+        on: 400,
+        kind: "eteV1EmailResponseEteRequest",
+        decode: { kind: "json", schema: eteV1EmailResponseEteRequestSchema },
+      },
+      {
+        on: 500,
+        kind: "eteV1Email500ErrorEteRequest",
+        decode: { kind: "json", schema: eteV1Email500ErrorEteRequestSchema },
+      },
     ];
   }
 }

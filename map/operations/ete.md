@@ -15,7 +15,7 @@ Accessor: `client.ete` · Source: `src/resources/ete.ts` · 1 operation · Reque
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `EteV1EmailResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Ete.EteRequestError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"eteV1EmailResponse1"` [400] `EteV1EmailResponse1` · `"eteV1Email500Error1"` [500] `EteV1Email500Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"eteV1EmailResponseEteRequest"` [400] `EteV1EmailResponseEteRequest` · `"eteV1Email500ErrorEteRequest"` [500] `EteV1Email500ErrorEteRequest` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Ete.EteRequestRequest` (2):
 
@@ -27,6 +27,6 @@ Accessor: `client.ete` · Source: `src/resources/ete.ts` · 1 operation · Reque
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `EteV1EmailResponse` | `eteV1EmailResponseSchema` | `src/models/ete-v1-email-response.ts` |
-| `EteV1EmailResponse1` | `eteV1EmailResponse1Schema` | `src/models/unions/ete-v1-email-response1.ts` |
-| `EteV1Email500Error1` | `eteV1Email500Error1Schema` | `src/models/ete-v1-email500-error1.ts` |
+| `EteV1EmailResponseEteRequest` | `eteV1EmailResponseEteRequestSchema` | `src/models/unions/ete-v1-email-response-ete-request.ts` |
+| `EteV1Email500ErrorEteRequest` | `eteV1Email500ErrorEteRequestSchema` | `src/models/ete-v1-email500-error-ete-request.ts` |
 

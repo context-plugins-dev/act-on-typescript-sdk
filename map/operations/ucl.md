@@ -697,7 +697,7 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `UclV2ImportContactsResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Ucl.ImportContactsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"uclV2ImportContacts400Error1"` [400] `UclV2ImportContacts400Error1` · `"error401"` [401] `unknown` · `"error403"` [403] `unknown` · `"error413"` [413] `unknown` · `"error415"` [415] `unknown` · `"error500"` [500] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"uclV2ImportContacts400ErrorImportContacts"` [400] `UclV2ImportContacts400ErrorImportContacts` · `"error401"` [401] `unknown` · `"error403"` [403] `unknown` · `"error413"` [413] `unknown` · `"error415"` [415] `unknown` · `"error500"` [500] `unknown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Ucl.ImportContactsRequest` (4):
 
@@ -712,7 +712,7 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 | --- | --- | --- |
 | `UclV2ImportContactsRequest` | `uclV2ImportContactsRequestSchema` | `src/models/ucl-v2-import-contacts-request.ts` |
 | `UclV2ImportContactsResponse` | `uclV2ImportContactsResponseSchema` | `src/models/ucl-v2-import-contacts-response.ts` |
-| `UclV2ImportContacts400Error1` | `uclV2ImportContacts400Error1Schema` | `src/models/ucl-v2-import-contacts400-error1.ts` |
+| `UclV2ImportContacts400ErrorImportContacts` | `uclV2ImportContacts400ErrorImportContactsSchema` | `src/models/ucl-v2-import-contacts400-error-import-contacts.ts` |
 
 ### removeContactsFromDirectSelectSegment
 
@@ -731,11 +731,11 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 | --- | --- | --- | --- |
 | `accountId` | `path` | `string` | yes |
 | `segmentId` | `path` | `string` | yes |
-| `body` | `body` | `UclV2SegmentContactsRequest1` | no |
+| `body` | `body` | `UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `UclV2SegmentContactsRequest1` | `uclV2SegmentContactsRequest1Schema` | `src/models/ucl-v2-segment-contacts-request1.ts` |
+| `UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment` | `uclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentSchema` | `src/models/ucl-v2-segment-contacts-request-remove-contacts-from-direct-select-segment.ts` |
 
 ### removeContactsFromDirectSelectSegmentByEmail
 
@@ -822,11 +822,11 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 | --- | --- | --- | --- |
 | `accountId` | `path` | `number` | yes |
 | `importDefinitionId` | `path` | `string` | yes |
-| `body` | `body` | `UclV2ImportDefinitionRequest1` | no |
+| `body` | `body` | `UclV2ImportDefinitionRequestUpdateAnImportDefinition` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `UclV2ImportDefinitionRequest1` | `uclV2ImportDefinitionRequest1Schema` | `src/models/ucl-v2-import-definition-request1.ts` |
+| `UclV2ImportDefinitionRequestUpdateAnImportDefinition` | `uclV2ImportDefinitionRequestUpdateAnImportDefinitionSchema` | `src/models/ucl-v2-import-definition-request-update-an-import-definition.ts` |
 
 ### updateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch
 
@@ -919,11 +919,11 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 | --- | --- | --- | --- |
 | `accountId` | `path` | `string` | yes |
 | `fieldId` | `path` | `string` | yes |
-| `body` | `body` | `UclV2SchemaFieldRequest1` | no |
+| `body` | `body` | `UclV2SchemaFieldRequestUpdateFielddefinition` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `UclV2SchemaFieldRequest1` | `uclV2SchemaFieldRequest1Schema` | `src/models/ucl-v2-schema-field-request1.ts` |
+| `UclV2SchemaFieldRequestUpdateFielddefinition` | `uclV2SchemaFieldRequestUpdateFielddefinitionSchema` | `src/models/ucl-v2-schema-field-request-update-fielddefinition.ts` |
 
 ### updateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
 
@@ -942,9 +942,9 @@ Accessor: `client.ucl` · Source: `src/resources/ucl.ts` · 46 operations · Req
 | --- | --- | --- | --- |
 | `accountId` | `path` | `string` | yes |
 | `segmentId` | `path` | `string` | yes |
-| `body` | `body` | `UclV2SegmentRequest1` | no |
+| `body` | `body` | `UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `UclV2SegmentRequest1` | `uclV2SegmentRequest1Schema` | `src/models/ucl-v2-segment-request1.ts` |
+| `UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated` | `uclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedSchema` | `src/models/ucl-v2-segment-request-update-segment-if-its-adirect-select-segment-only-the-name-can-be-updated.ts` |
 

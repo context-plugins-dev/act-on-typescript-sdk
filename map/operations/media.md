@@ -8,37 +8,37 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 
 ### addAMediaFile
 
-- **Signature**: `addAMediaFile(request?: Media.AddAMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponse2, Media.AddAMediaFileError>`
+- **Signature**: `addAMediaFile(request?: Media.AddAMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponseWithStatus, Media.AddAMediaFileError>`
 - **Wire**: `POST /api/1/media`
 - **Auth**: `sec0`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1MediaResponse2`
+- **Returns**: `Api1MediaResponseWithStatus`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.AddAMediaFileError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Media403Error1"` [403] `Api1Media403Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Media403ErrorAddAMediaFile"` [403] `Api1Media403ErrorAddAMediaFile` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.AddAMediaFileRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `Api1MediaRequest1` | no |
+| `body` | `body` | `Api1MediaRequestAddAMediaFile` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MediaRequest1` | `api1MediaRequest1Schema` | `src/models/api1-media-request1.ts` |
-| `Api1MediaResponse2` | `api1MediaResponse2Schema` | `src/models/api1-media-response2.ts` |
-| `Api1Media403Error1` | `api1Media403Error1Schema` | `src/models/api1-media403-error1.ts` |
+| `Api1MediaRequestAddAMediaFile` | `api1MediaRequestAddAMediaFileSchema` | `src/models/api1-media-request-add-amedia-file.ts` |
+| `Api1MediaResponseWithStatus` | `api1MediaResponseWithStatusSchema` | `src/models/api1-media-response-with-status.ts` |
+| `Api1Media403ErrorAddAMediaFile` | `api1Media403ErrorAddAMediaFileSchema` | `src/models/api1-media403-error-add-amedia-file.ts` |
 
 ### deleteAMediaObject
 
-- **Signature**: `deleteAMediaObject(request: Media.DeleteAMediaObjectRequest, options?: RequestOptions): ApiPromise<Api1MediaResponse3, Media.DeleteAMediaObjectError>`
+- **Signature**: `deleteAMediaObject(request: Media.DeleteAMediaObjectRequest, options?: RequestOptions): ApiPromise<Api1MediaResponseDeleteAMediaObject, Media.DeleteAMediaObjectError>`
 - **Wire**: `DELETE /api/1/media/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1MediaResponse3`
+- **Returns**: `Api1MediaResponseDeleteAMediaObject`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.DeleteAMediaObjectError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Media404Error1"` [404] `Api1Media404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Media404ErrorDeleteAMediaObject"` [404] `Api1Media404ErrorDeleteAMediaObject` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.DeleteAMediaObjectRequest` (1):
 
@@ -48,8 +48,8 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MediaResponse3` | `api1MediaResponse3Schema` | `src/models/api1-media-response3.ts` |
-| `Api1Media404Error1` | `api1Media404Error1Schema` | `src/models/api1-media404-error1.ts` |
+| `Api1MediaResponseDeleteAMediaObject` | `api1MediaResponseDeleteAMediaObjectSchema` | `src/models/api1-media-response-delete-amedia-object.ts` |
+| `Api1Media404ErrorDeleteAMediaObject` | `api1Media404ErrorDeleteAMediaObjectSchema` | `src/models/api1-media404-error-delete-amedia-object.ts` |
 
 ### getAMediaTimelineReport
 
@@ -59,7 +59,7 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1MediaReportTimelineResponse[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.GetAMediaTimelineReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MediaReportTimeline400Error1"` [400] `Api1MediaReportTimeline400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MediaReportTimeline400ErrorGetAMediaTimelineReport"` [400] `Api1MediaReportTimeline400ErrorGetAMediaTimelineReport` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.GetAMediaTimelineReportRequest` (1):
 
@@ -70,7 +70,7 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MediaReportTimelineResponse` | `api1MediaReportTimelineResponseSchema` | `src/models/api1-media-report-timeline-response.ts` |
-| `Api1MediaReportTimeline400Error1` | `api1MediaReportTimeline400Error1Schema` | `src/models/api1-media-report-timeline400-error1.ts` |
+| `Api1MediaReportTimeline400ErrorGetAMediaTimelineReport` | `api1MediaReportTimeline400ErrorGetAMediaTimelineReportSchema` | `src/models/api1-media-report-timeline400-error-get-amedia-timeline-report.ts` |
 
 ### getAMediaViewReport
 
@@ -80,7 +80,7 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1MediaReportViewsResponse[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.GetAMediaViewReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MediaReportViews400Error1"` [400] `Api1MediaReportViews400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MediaReportViews400ErrorGetAMediaViewReport"` [400] `Api1MediaReportViews400ErrorGetAMediaViewReport` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.GetAMediaViewReportRequest` (1):
 
@@ -91,15 +91,15 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MediaReportViewsResponse` | `api1MediaReportViewsResponseSchema` | `src/models/api1-media-report-views-response.ts` |
-| `Api1MediaReportViews400Error1` | `api1MediaReportViews400Error1Schema` | `src/models/api1-media-report-views400-error1.ts` |
+| `Api1MediaReportViews400ErrorGetAMediaViewReport` | `api1MediaReportViews400ErrorGetAMediaViewReportSchema` | `src/models/api1-media-report-views400-error-get-amedia-view-report.ts` |
 
 ### getMediaFile
 
-- **Signature**: `getMediaFile(request: Media.GetMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponse1, ApiError>`
+- **Signature**: `getMediaFile(request: Media.GetMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponseGetMediaFile, ApiError>`
 - **Wire**: `GET /api/1/media/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Api1MediaResponse1`
+- **Returns**: `Api1MediaResponseGetMediaFile`
 - **Error**: `ActOnError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Media.GetMediaFileRequest` (1):
@@ -110,7 +110,7 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MediaResponse1` | `api1MediaResponse1Schema` | `src/models/api1-media-response1.ts` |
+| `Api1MediaResponseGetMediaFile` | `api1MediaResponseGetMediaFileSchema` | `src/models/api1-media-response-get-media-file.ts` |
 
 ### getMediaList
 
@@ -148,7 +148,7 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1MediaReportResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.GetMediaReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MediaReport400Error1"` [400] `Api1MediaReport400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MediaReport400ErrorGetMediaReport"` [400] `Api1MediaReport400ErrorGetMediaReport` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.GetMediaReportRequest` (1):
 
@@ -159,18 +159,18 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MediaReportResponse` | `api1MediaReportResponseSchema` | `src/models/api1-media-report-response.ts` |
-| `Api1MediaReport400Error1` | `api1MediaReport400Error1Schema` | `src/models/api1-media-report400-error1.ts` |
+| `Api1MediaReport400ErrorGetMediaReport` | `api1MediaReport400ErrorGetMediaReportSchema` | `src/models/api1-media-report400-error-get-media-report.ts` |
 
 ### updateMediaFile
 
-- **Signature**: `updateMediaFile(request: Media.UpdateMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponse2, Media.UpdateMediaFileError>`
+- **Signature**: `updateMediaFile(request: Media.UpdateMediaFileRequest, options?: RequestOptions): ApiPromise<Api1MediaResponseWithStatus, Media.UpdateMediaFileError>`
 - **Wire**: `PUT /api/1/media/{id}`
 - **Auth**: `sec0`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1MediaResponse2`
+- **Returns**: `Api1MediaResponseWithStatus`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Media.UpdateMediaFileError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Media400Error1"` [400] `Api1Media400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Media400ErrorUpdateMediaFile"` [400] `Api1Media400ErrorUpdateMediaFile` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Media.UpdateMediaFileRequest` (2):
 
@@ -182,6 +182,6 @@ Accessor: `client.media` · Source: `src/resources/media.ts` · 9 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MediaRequest` | `api1MediaRequestSchema` | `src/models/api1-media-request.ts` |
-| `Api1MediaResponse2` | `api1MediaResponse2Schema` | `src/models/api1-media-response2.ts` |
-| `Api1Media400Error1` | `api1Media400Error1Schema` | `src/models/api1-media400-error1.ts` |
+| `Api1MediaResponseWithStatus` | `api1MediaResponseWithStatusSchema` | `src/models/api1-media-response-with-status.ts` |
+| `Api1Media400ErrorUpdateMediaFile` | `api1Media400ErrorUpdateMediaFileSchema` | `src/models/api1-media400-error-update-media-file.ts` |
 

@@ -10,9 +10,9 @@ import {
   type Api1FormReportResponse,
 } from "../models/api1-form-report-response.js";
 import {
-  api1FormReport400Error1Schema,
-  type Api1FormReport400Error1,
-} from "../models/api1-form-report400-error1.js";
+  api1FormReport400ErrorGetFormReportSchema,
+  type Api1FormReport400ErrorGetFormReport,
+} from "../models/api1-form-report400-error-get-form-report.js";
 import { api1FormResponseSchema, type Api1FormResponse } from "../models/api1-form-response.js";
 import type { Servers } from "../servers.js";
 
@@ -147,13 +147,15 @@ export namespace Form {
   };
 
   export class GetFormReportError extends ApiError {
-    declare readonly payload: Declared<"api1FormReport400Error1", Api1FormReport400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1FormReport400ErrorGetFormReport", Api1FormReport400ErrorGetFormReport>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetFormReportError> = [
       {
         on: 400,
-        kind: "api1FormReport400Error1",
-        decode: { kind: "json", schema: api1FormReport400Error1Schema },
+        kind: "api1FormReport400ErrorGetFormReport",
+        decode: { kind: "json", schema: api1FormReport400ErrorGetFormReportSchema },
       },
     ];
   }

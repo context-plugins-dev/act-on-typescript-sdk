@@ -8,9 +8,9 @@ import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import { api1MedialinkRequestSchema, type Api1MedialinkRequest } from "../models/api1-medialink-request.js";
 import {
-  api1Medialink400Error1Schema,
-  type Api1Medialink400Error1,
-} from "../models/api1-medialink400-error1.js";
+  api1Medialink400ErrorAddAMediaLinkSchema,
+  type Api1Medialink400ErrorAddAMediaLink,
+} from "../models/api1-medialink400-error-add-amedia-link.js";
 import type { Servers } from "../servers.js";
 
 export class Medialink {
@@ -73,13 +73,15 @@ export namespace Medialink {
   };
 
   export class AddAMediaLinkError extends ApiError {
-    declare readonly payload: Declared<"api1Medialink400Error1", Api1Medialink400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Medialink400ErrorAddAMediaLink", Api1Medialink400ErrorAddAMediaLink>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<AddAMediaLinkError> = [
       {
         on: 400,
-        kind: "api1Medialink400Error1",
-        decode: { kind: "json", schema: api1Medialink400Error1Schema },
+        kind: "api1Medialink400ErrorAddAMediaLink",
+        decode: { kind: "json", schema: api1Medialink400ErrorAddAMediaLinkSchema },
       },
     ];
   }

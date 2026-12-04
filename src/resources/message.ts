@@ -7,32 +7,35 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
+  api1MessageReportResponseGetMessageReportDrilldownSchema,
+  type Api1MessageReportResponseGetMessageReportDrilldown,
+} from "../models/api1-message-report-response-get-message-report-drilldown.js";
+import {
   api1MessageReportResponseSchema,
   type Api1MessageReportResponse,
 } from "../models/api1-message-report-response.js";
 import {
-  api1MessageReportResponse1Schema,
-  type Api1MessageReportResponse1,
-} from "../models/api1-message-report-response1.js";
+  api1MessageReport400ErrorModelSchema,
+  type Api1MessageReport400ErrorModel,
+} from "../models/api1-message-report400-error-model.js";
 import {
-  api1MessageReport400Error1Schema,
-  type Api1MessageReport400Error1,
-} from "../models/api1-message-report400-error1.js";
+  api1MessageReport404ErrorGetMessageReportDrilldownSchema,
+  type Api1MessageReport404ErrorGetMessageReportDrilldown,
+} from "../models/api1-message-report404-error-get-message-report-drilldown.js";
 import {
-  api1MessageReport404Error1Schema,
-  type Api1MessageReport404Error1,
-} from "../models/api1-message-report404-error1.js";
+  api1MessageRequestUpdateTemplateOrDraftMessageSchema,
+  type Api1MessageRequestUpdateTemplateOrDraftMessage,
+} from "../models/api1-message-request-update-template-or-draft-message.js";
 import { api1MessageRequestSchema, type Api1MessageRequest } from "../models/api1-message-request.js";
-import { api1MessageRequest1Schema, type Api1MessageRequest1 } from "../models/api1-message-request1.js";
 import { api1MessageResponseSchema, type Api1MessageResponse } from "../models/api1-message-response.js";
+import {
+  api1MessageSendRequestResendAMessageSchema,
+  type Api1MessageSendRequestResendAMessage,
+} from "../models/api1-message-send-request-resend-amessage.js";
 import {
   api1MessageSendRequestSchema,
   type Api1MessageSendRequest,
 } from "../models/api1-message-send-request.js";
-import {
-  api1MessageSendRequest1Schema,
-  type Api1MessageSendRequest1,
-} from "../models/api1-message-send-request1.js";
 import type { Servers } from "../servers.js";
 
 export class Message {
@@ -293,7 +296,7 @@ export class Message {
   getMessageReportDrilldown(
     request: Message.GetMessageReportDrilldownRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1MessageReportResponse1, Message.GetMessageReportDrilldownError> {
+  ): ApiPromise<Api1MessageReportResponseGetMessageReportDrilldown, Message.GetMessageReportDrilldownError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -312,7 +315,7 @@ export class Message {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1MessageReportResponse1Schema },
+        success: { kind: "json", schema: api1MessageReportResponseGetMessageReportDrilldownSchema },
         errorFactory: Message.GetMessageReportDrilldownError,
       },
       options,
@@ -348,7 +351,7 @@ export class Message {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1MessageSendRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1MessageSendRequestResendAMessageSchema)),
         },
       },
       {
@@ -429,7 +432,7 @@ export class Message {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1MessageRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1MessageRequestUpdateTemplateOrDraftMessageSchema)),
         },
       },
       {
@@ -476,13 +479,15 @@ export namespace Message {
   };
 
   export class GetMessageReportError extends ApiError {
-    declare readonly payload: Declared<"api1MessageReport400Error1", Api1MessageReport400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1MessageReport400ErrorModel", Api1MessageReport400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMessageReportError> = [
       {
         on: 400,
-        kind: "api1MessageReport400Error1",
-        decode: { kind: "json", schema: api1MessageReport400Error1Schema },
+        kind: "api1MessageReport400ErrorModel",
+        decode: { kind: "json", schema: api1MessageReport400ErrorModelSchema },
       },
     ];
   }
@@ -493,13 +498,15 @@ export namespace Message {
   };
 
   export class GetMessageReportByTimePeriodError extends ApiError {
-    declare readonly payload: Declared<"api1MessageReport400Error1", Api1MessageReport400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1MessageReport400ErrorModel", Api1MessageReport400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMessageReportByTimePeriodError> = [
       {
         on: 400,
-        kind: "api1MessageReport400Error1",
-        decode: { kind: "json", schema: api1MessageReport400Error1Schema },
+        kind: "api1MessageReport400ErrorModel",
+        decode: { kind: "json", schema: api1MessageReport400ErrorModelSchema },
       },
     ];
   }
@@ -522,20 +529,23 @@ export namespace Message {
 
   export class GetMessageReportDrilldownError extends ApiError {
     declare readonly payload:
-      | Declared<"api1MessageReport400Error1", Api1MessageReport400Error1>
-      | Declared<"api1MessageReport404Error1", Api1MessageReport404Error1>
+      | Declared<"api1MessageReport400ErrorModel", Api1MessageReport400ErrorModel>
+      | Declared<
+          "api1MessageReport404ErrorGetMessageReportDrilldown",
+          Api1MessageReport404ErrorGetMessageReportDrilldown
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMessageReportDrilldownError> = [
       {
         on: 400,
-        kind: "api1MessageReport400Error1",
-        decode: { kind: "json", schema: api1MessageReport400Error1Schema },
+        kind: "api1MessageReport400ErrorModel",
+        decode: { kind: "json", schema: api1MessageReport400ErrorModelSchema },
       },
       {
         on: 404,
-        kind: "api1MessageReport404Error1",
-        decode: { kind: "json", schema: api1MessageReport404Error1Schema },
+        kind: "api1MessageReport404ErrorGetMessageReportDrilldown",
+        decode: { kind: "json", schema: api1MessageReport404ErrorGetMessageReportDrilldownSchema },
       },
     ];
   }
@@ -543,7 +553,7 @@ export namespace Message {
   export type ResendAMessageRequest = {
     /** Specify the ID of the previously sent message. */
     msgid: string;
-    body?: Api1MessageSendRequest1;
+    body?: Api1MessageSendRequestResendAMessage;
   };
 
   export type SendAMessageRequest = {
@@ -566,6 +576,6 @@ export namespace Message {
   export type UpdateTemplateOrDraftMessageRequest = {
     /** Specify the ID of the template or draft message */
     id: string;
-    body?: Api1MessageRequest1;
+    body?: Api1MessageRequestUpdateTemplateOrDraftMessage;
   };
 }

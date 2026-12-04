@@ -6,13 +6,28 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  api1ImageRequestUpdateAnImageSchema,
+  type Api1ImageRequestUpdateAnImage,
+} from "../models/api1-image-request-update-an-image.js";
 import { api1ImageRequestSchema, type Api1ImageRequest } from "../models/api1-image-request.js";
-import { api1ImageRequest1Schema, type Api1ImageRequest1 } from "../models/api1-image-request1.js";
+import {
+  api1ImageResponseDeleteAnImageSchema,
+  type Api1ImageResponseDeleteAnImage,
+} from "../models/api1-image-response-delete-an-image.js";
+import {
+  api1ImageResponseGetAnImageSchema,
+  type Api1ImageResponseGetAnImage,
+} from "../models/api1-image-response-get-an-image.js";
 import { api1ImageResponseSchema, type Api1ImageResponse } from "../models/api1-image-response.js";
-import { api1ImageResponse1Schema, type Api1ImageResponse1 } from "../models/api1-image-response1.js";
-import { api1ImageResponse2Schema, type Api1ImageResponse2 } from "../models/api1-image-response2.js";
-import { api1Image400Error1Schema, type Api1Image400Error1 } from "../models/api1-image400-error1.js";
-import { api1Image404Error1Schema, type Api1Image404Error1 } from "../models/api1-image404-error1.js";
+import {
+  api1Image400ErrorAddAnImageSchema,
+  type Api1Image400ErrorAddAnImage,
+} from "../models/api1-image400-error-add-an-image.js";
+import {
+  api1Image404ErrorDeleteAnImageSchema,
+  type Api1Image404ErrorDeleteAnImage,
+} from "../models/api1-image404-error-delete-an-image.js";
 import type { Servers } from "../servers.js";
 
 export class Image {
@@ -82,7 +97,7 @@ export class Image {
   deleteAnImage(
     request: Image.DeleteAnImageRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1ImageResponse2, Image.DeleteAnImageError> {
+  ): ApiPromise<Api1ImageResponseDeleteAnImage, Image.DeleteAnImageError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -94,7 +109,7 @@ export class Image {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1ImageResponse2Schema },
+        success: { kind: "json", schema: api1ImageResponseDeleteAnImageSchema },
         errorFactory: Image.DeleteAnImageError,
       },
       options,
@@ -119,7 +134,7 @@ export class Image {
   getAnImage(
     request: Image.GetAnImageRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1ImageResponse1, ApiError> {
+  ): ApiPromise<Api1ImageResponseGetAnImage, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -131,7 +146,7 @@ export class Image {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1ImageResponse1Schema },
+        success: { kind: "json", schema: api1ImageResponseGetAnImageSchema },
         errorFactory: ApiError,
       },
       options,
@@ -200,7 +215,7 @@ export class Image {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1ImageRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1ImageRequestUpdateAnImageSchema)),
         },
       },
       {
@@ -218,10 +233,16 @@ export namespace Image {
   };
 
   export class AddAnImageError extends ApiError {
-    declare readonly payload: Declared<"api1Image400Error1", Api1Image400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Image400ErrorAddAnImage", Api1Image400ErrorAddAnImage>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<AddAnImageError> = [
-      { on: 400, kind: "api1Image400Error1", decode: { kind: "json", schema: api1Image400Error1Schema } },
+      {
+        on: 400,
+        kind: "api1Image400ErrorAddAnImage",
+        decode: { kind: "json", schema: api1Image400ErrorAddAnImageSchema },
+      },
     ];
   }
 
@@ -231,10 +252,16 @@ export namespace Image {
   };
 
   export class DeleteAnImageError extends ApiError {
-    declare readonly payload: Declared<"api1Image404Error1", Api1Image404Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Image404ErrorDeleteAnImage", Api1Image404ErrorDeleteAnImage>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteAnImageError> = [
-      { on: 404, kind: "api1Image404Error1", decode: { kind: "json", schema: api1Image404Error1Schema } },
+      {
+        on: 404,
+        kind: "api1Image404ErrorDeleteAnImage",
+        decode: { kind: "json", schema: api1Image404ErrorDeleteAnImageSchema },
+      },
     ];
   }
 
@@ -246,6 +273,6 @@ export namespace Image {
   export type UpdateAnImageRequest = {
     /** Specify the ID of the image */
     id: string;
-    body?: Api1ImageRequest1;
+    body?: Api1ImageRequestUpdateAnImage;
   };
 }

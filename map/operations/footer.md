@@ -20,11 +20,11 @@ Accessor: `client.footer` · Source: `src/resources/footer.ts` · 5 operations �
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `Api1FooterRequest1` | no |
+| `body` | `body` | `Api1FooterRequestAddANewFooter` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1FooterRequest1` | `api1FooterRequest1Schema` | `src/models/api1-footer-request1.ts` |
+| `Api1FooterRequestAddANewFooter` | `api1FooterRequestAddANewFooterSchema` | `src/models/api1-footer-request-add-anew-footer.ts` |
 
 ### deleteAFooter
 

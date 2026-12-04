@@ -11,9 +11,9 @@ import {
   type Api1PageReportResponse,
 } from "../models/api1-page-report-response.js";
 import {
-  api1PageReport400Error1Schema,
-  type Api1PageReport400Error1,
-} from "../models/api1-page-report400-error1.js";
+  api1PageReport400ErrorGetLandingPageReportSchema,
+  type Api1PageReport400ErrorGetLandingPageReport,
+} from "../models/api1-page-report400-error-get-landing-page-report.js";
 import { api1PageResponseSchema, type Api1PageResponse } from "../models/api1-page-response.js";
 import type { Servers } from "../servers.js";
 
@@ -221,13 +221,15 @@ export namespace Page {
   };
 
   export class GetLandingPageReportError extends ApiError {
-    declare readonly payload: Declared<"api1PageReport400Error1", Api1PageReport400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1PageReport400ErrorGetLandingPageReport", Api1PageReport400ErrorGetLandingPageReport>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetLandingPageReportError> = [
       {
         on: 400,
-        kind: "api1PageReport400Error1",
-        decode: { kind: "json", schema: api1PageReport400Error1Schema },
+        kind: "api1PageReport400ErrorGetLandingPageReport",
+        decode: { kind: "json", schema: api1PageReport400ErrorGetLandingPageReportSchema },
       },
     ];
   }

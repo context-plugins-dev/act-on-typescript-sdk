@@ -4,7 +4,7 @@ import { sourceSchema, type Source } from "./source.js";
 
 export type NewStandardField = {
   source?: Source;
-  errorMessage?: Record<string, unknown>;
+  errorMessage?: unknown;
   /** @default 0 */
   statusCode?: number;
   objectId?: string;
@@ -17,7 +17,7 @@ export type NewStandardField = {
 export const newStandardFieldSchema: Schema<NewStandardField> = s.object<NewStandardField>(
   {
     source: s.optional(s.lazy(() => sourceSchema)),
-    errorMessage: s.optional(s.record(s.string(), s.unknown())),
+    errorMessage: s.optional(s.unknown()),
     statusCode: s.defaulted(s.int(), 0),
     objectId: s.optional(s.string()),
     isSuccess: s.defaulted(s.boolean(), true),

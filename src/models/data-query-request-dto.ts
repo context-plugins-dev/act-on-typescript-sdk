@@ -1,7 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { joinStrategyDto2Schema, type JoinStrategyDto2 } from "./join-strategy-dto2.js";
-import { paginationDto1Schema, type PaginationDto1 } from "./pagination-dto1.js";
+import {
+  joinStrategyDtoDataQueryRequestDtoSchema,
+  type JoinStrategyDtoDataQueryRequestDto,
+} from "./join-strategy-dto-data-query-request-dto.js";
+import {
+  paginationDtoDataQueryRequestDtoSchema,
+  type PaginationDtoDataQueryRequestDto,
+} from "./pagination-dto-data-query-request-dto.js";
 import { sortFieldDtoSchema, type SortFieldDto } from "./sort-field-dto.js";
 
 /** The data query specification */
@@ -30,7 +36,7 @@ export type DataQueryRequestDto = {
    */
   size?: number;
   /** Pagination information supporting both offset and cursor-based pagination */
-  pagination?: PaginationDto1;
+  pagination?: PaginationDtoDataQueryRequestDto;
   /**
    * Sort by field. Reference Act-On Contacts fields by the prefix `aoc.` if they overlap with
    * custom object fields. DEPRECATED: Use sortFields instead for multiple field sorting.
@@ -54,7 +60,7 @@ export type DataQueryRequestDto = {
   /** Filter expression. */
   filterExpression?: string;
   /** Join strategy. */
-  joinStrategy?: JoinStrategyDto2;
+  joinStrategy?: JoinStrategyDtoDataQueryRequestDto;
   /** Search term. */
   searchTerm?: string;
   /**
@@ -73,12 +79,12 @@ const dataQueryRequestDtoProperties: s.Shape<DataQueryRequestDto> = {
   selectFields: s.optional(s.array(s.string())),
   page: s.optional(s.int()),
   size: s.optional(s.int()),
-  pagination: s.optional(s.lazy(() => paginationDto1Schema)),
+  pagination: s.optional(s.lazy(() => paginationDtoDataQueryRequestDtoSchema)),
   sortBy: s.optional(s.string()),
   sortByDirection: s.optional(s.string()),
   sortFields: s.optional(s.array(s.lazy(() => sortFieldDtoSchema))),
   filterExpression: s.optional(s.string()),
-  joinStrategy: s.optional(s.lazy(() => joinStrategyDto2Schema)),
+  joinStrategy: s.optional(s.lazy(() => joinStrategyDtoDataQueryRequestDtoSchema)),
   searchTerm: s.optional(s.string()),
   datetimeFieldsTimezone: s.optional(s.string()),
 };

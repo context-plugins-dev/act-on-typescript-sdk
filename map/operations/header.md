@@ -20,11 +20,11 @@ Accessor: `client.header` · Source: `src/resources/header.ts` · 5 operations �
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `Api1HeaderRequest1` | no |
+| `body` | `body` | `Api1HeaderRequestAddAHeader` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1HeaderRequest1` | `api1HeaderRequest1Schema` | `src/models/api1-header-request1.ts` |
+| `Api1HeaderRequestAddAHeader` | `api1HeaderRequestAddAHeaderSchema` | `src/models/api1-header-request-add-aheader.ts` |
 
 ### deleteAHeader
 

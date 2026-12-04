@@ -6,15 +6,36 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  api1LogoRequestUpdateALogoSchema,
+  type Api1LogoRequestUpdateALogo,
+} from "../models/api1-logo-request-update-alogo.js";
 import { api1LogoRequestSchema, type Api1LogoRequest } from "../models/api1-logo-request.js";
-import { api1LogoRequest1Schema, type Api1LogoRequest1 } from "../models/api1-logo-request1.js";
+import {
+  api1LogoResponseDeleteALogoSchema,
+  type Api1LogoResponseDeleteALogo,
+} from "../models/api1-logo-response-delete-alogo.js";
+import {
+  api1LogoResponseGetALogoSchema,
+  type Api1LogoResponseGetALogo,
+} from "../models/api1-logo-response-get-alogo.js";
+import {
+  api1LogoResponseWithStatusSchema,
+  type Api1LogoResponseWithStatus,
+} from "../models/api1-logo-response-with-status.js";
 import { api1LogoResponseSchema, type Api1LogoResponse } from "../models/api1-logo-response.js";
-import { api1LogoResponse1Schema, type Api1LogoResponse1 } from "../models/api1-logo-response1.js";
-import { api1LogoResponse2Schema, type Api1LogoResponse2 } from "../models/api1-logo-response2.js";
-import { api1LogoResponse4Schema, type Api1LogoResponse4 } from "../models/api1-logo-response4.js";
-import { api1Logo400Error1Schema, type Api1Logo400Error1 } from "../models/api1-logo400-error1.js";
-import { api1Logo404Error1Schema, type Api1Logo404Error1 } from "../models/api1-logo404-error1.js";
-import { api1Logo422Error1Schema, type Api1Logo422Error1 } from "../models/api1-logo422-error1.js";
+import {
+  api1Logo400ErrorModelSchema,
+  type Api1Logo400ErrorModel,
+} from "../models/api1-logo400-error-model.js";
+import {
+  api1Logo404ErrorModelSchema,
+  type Api1Logo404ErrorModel,
+} from "../models/api1-logo404-error-model.js";
+import {
+  api1Logo422ErrorAddALogoSchema,
+  type Api1Logo422ErrorAddALogo,
+} from "../models/api1-logo422-error-add-alogo.js";
 import type { Servers } from "../servers.js";
 
 export class Logo {
@@ -46,7 +67,7 @@ export class Logo {
   addALogo(
     request: Logo.AddALogoRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<Api1LogoResponse1, Logo.AddALogoError> {
+  ): ApiPromise<Api1LogoResponseWithStatus, Logo.AddALogoError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -58,7 +79,7 @@ export class Logo {
         body: { kind: "json", value: request.body, schema: s.optional(s.lazy(() => api1LogoRequestSchema)) },
       },
       {
-        success: { kind: "json", schema: api1LogoResponse1Schema },
+        success: { kind: "json", schema: api1LogoResponseWithStatusSchema },
         errorFactory: Logo.AddALogoError,
       },
       options,
@@ -83,7 +104,7 @@ export class Logo {
   deleteALogo(
     request: Logo.DeleteALogoRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1LogoResponse4, Logo.DeleteALogoError> {
+  ): ApiPromise<Api1LogoResponseDeleteALogo, Logo.DeleteALogoError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -95,7 +116,7 @@ export class Logo {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1LogoResponse4Schema },
+        success: { kind: "json", schema: api1LogoResponseDeleteALogoSchema },
         errorFactory: Logo.DeleteALogoError,
       },
       options,
@@ -120,7 +141,7 @@ export class Logo {
   getALogo(
     request: Logo.GetALogoRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1LogoResponse2, Logo.GetALogoError> {
+  ): ApiPromise<Api1LogoResponseGetALogo, Logo.GetALogoError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -132,7 +153,7 @@ export class Logo {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1LogoResponse2Schema },
+        success: { kind: "json", schema: api1LogoResponseGetALogoSchema },
         errorFactory: Logo.GetALogoError,
       },
       options,
@@ -190,7 +211,7 @@ export class Logo {
   updateALogo(
     request: Logo.UpdateALogoRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1LogoResponse1, Logo.UpdateALogoError> {
+  ): ApiPromise<Api1LogoResponseWithStatus, Logo.UpdateALogoError> {
     return this.#rawClient.execute(
       {
         method: "PUT",
@@ -199,10 +220,14 @@ export class Logo {
         pathParams: [{ name: "id", value: request.id, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: s.optional(s.lazy(() => api1LogoRequest1Schema)) },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: s.optional(s.lazy(() => api1LogoRequestUpdateALogoSchema)),
+        },
       },
       {
-        success: { kind: "json", schema: api1LogoResponse1Schema },
+        success: { kind: "json", schema: api1LogoResponseWithStatusSchema },
         errorFactory: Logo.UpdateALogoError,
       },
       options,
@@ -217,13 +242,21 @@ export namespace Logo {
 
   export class AddALogoError extends ApiError {
     declare readonly payload:
-      | Declared<"api1Logo400Error1", Api1Logo400Error1>
-      | Declared<"api1Logo422Error1", Api1Logo422Error1>
+      | Declared<"api1Logo400ErrorModel", Api1Logo400ErrorModel>
+      | Declared<"api1Logo422ErrorAddALogo", Api1Logo422ErrorAddALogo>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<AddALogoError> = [
-      { on: 400, kind: "api1Logo400Error1", decode: { kind: "json", schema: api1Logo400Error1Schema } },
-      { on: 422, kind: "api1Logo422Error1", decode: { kind: "json", schema: api1Logo422Error1Schema } },
+      {
+        on: 400,
+        kind: "api1Logo400ErrorModel",
+        decode: { kind: "json", schema: api1Logo400ErrorModelSchema },
+      },
+      {
+        on: 422,
+        kind: "api1Logo422ErrorAddALogo",
+        decode: { kind: "json", schema: api1Logo422ErrorAddALogoSchema },
+      },
     ];
   }
 
@@ -233,10 +266,14 @@ export namespace Logo {
   };
 
   export class DeleteALogoError extends ApiError {
-    declare readonly payload: Declared<"api1Logo404Error1", Api1Logo404Error1> | Undeclared;
+    declare readonly payload: Declared<"api1Logo404ErrorModel", Api1Logo404ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteALogoError> = [
-      { on: 404, kind: "api1Logo404Error1", decode: { kind: "json", schema: api1Logo404Error1Schema } },
+      {
+        on: 404,
+        kind: "api1Logo404ErrorModel",
+        decode: { kind: "json", schema: api1Logo404ErrorModelSchema },
+      },
     ];
   }
 
@@ -246,24 +283,32 @@ export namespace Logo {
   };
 
   export class GetALogoError extends ApiError {
-    declare readonly payload: Declared<"api1Logo404Error1", Api1Logo404Error1> | Undeclared;
+    declare readonly payload: Declared<"api1Logo404ErrorModel", Api1Logo404ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<GetALogoError> = [
-      { on: 404, kind: "api1Logo404Error1", decode: { kind: "json", schema: api1Logo404Error1Schema } },
+      {
+        on: 404,
+        kind: "api1Logo404ErrorModel",
+        decode: { kind: "json", schema: api1Logo404ErrorModelSchema },
+      },
     ];
   }
 
   export type UpdateALogoRequest = {
     /** Specify the ID of the logo */
     id: string;
-    body?: Api1LogoRequest1;
+    body?: Api1LogoRequestUpdateALogo;
   };
 
   export class UpdateALogoError extends ApiError {
-    declare readonly payload: Declared<"api1Logo400Error1", Api1Logo400Error1> | Undeclared;
+    declare readonly payload: Declared<"api1Logo400ErrorModel", Api1Logo400ErrorModel> | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateALogoError> = [
-      { on: 400, kind: "api1Logo400Error1", decode: { kind: "json", schema: api1Logo400Error1Schema } },
+      {
+        on: 400,
+        kind: "api1Logo400ErrorModel",
+        decode: { kind: "json", schema: api1Logo400ErrorModelSchema },
+      },
     ];
   }
 }

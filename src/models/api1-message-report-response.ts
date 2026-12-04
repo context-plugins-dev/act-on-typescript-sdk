@@ -37,7 +37,7 @@ export type Api1MessageReportResponse = {
   subject?: string;
   title?: string;
   sentto?: string[];
-  suppressedon?: Record<string, unknown>[];
+  suppressedon?: unknown[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -68,7 +68,7 @@ export const api1MessageReportResponseSchema: Schema<Api1MessageReportResponse> 
       subject: s.optional(s.string()),
       title: s.optional(s.string()),
       sentto: s.optional(s.array(s.string())),
-      suppressedon: s.optional(s.array(s.record(s.string(), s.unknown()))),
+      suppressedon: s.optional(s.array(s.unknown())),
       _keysMap: {
         lastOpenTs: "lastOpenTS",
         lastClickTs: "lastClickTS",

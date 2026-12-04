@@ -42,7 +42,7 @@ Accessor: `client.form` · Source: `src/resources/form.ts` · 3 operations · Re
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1FormReportResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Form.GetFormReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1FormReport400Error1"` [400] `Api1FormReport400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1FormReport400ErrorGetFormReport"` [400] `Api1FormReport400ErrorGetFormReport` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Form.GetFormReportRequest` (1):
 
@@ -53,5 +53,5 @@ Accessor: `client.form` · Source: `src/resources/form.ts` · 3 operations · Re
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1FormReportResponse` | `api1FormReportResponseSchema` | `src/models/api1-form-report-response.ts` |
-| `Api1FormReport400Error1` | `api1FormReport400Error1Schema` | `src/models/api1-form-report400-error1.ts` |
+| `Api1FormReport400ErrorGetFormReport` | `api1FormReport400ErrorGetFormReportSchema` | `src/models/api1-form-report400-error-get-form-report.ts` |
 

@@ -87,7 +87,7 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1MessageReportResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Message.GetMessageReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MessageReport400Error1"` [400] `Api1MessageReport400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MessageReport400ErrorModel"` [400] `Api1MessageReport400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Message.GetMessageReportRequest` (1):
 
@@ -98,7 +98,7 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MessageReportResponse` | `api1MessageReportResponseSchema` | `src/models/api1-message-report-response.ts` |
-| `Api1MessageReport400Error1` | `api1MessageReport400Error1Schema` | `src/models/api1-message-report400-error1.ts` |
+| `Api1MessageReport400ErrorModel` | `api1MessageReport400ErrorModelSchema` | `src/models/api1-message-report400-error-model.ts` |
 
 ### getMessageReportByTimePeriod
 
@@ -108,7 +108,7 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `unknown` — a bare `application/json` unknown; the success type *is* the unknown
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Message.GetMessageReportByTimePeriodError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MessageReport400Error1"` [400] `Api1MessageReport400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MessageReport400ErrorModel"` [400] `Api1MessageReport400ErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Message.GetMessageReportByTimePeriodRequest` (1):
 
@@ -118,17 +118,17 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MessageReport400Error1` | `api1MessageReport400Error1Schema` | `src/models/api1-message-report400-error1.ts` |
+| `Api1MessageReport400ErrorModel` | `api1MessageReport400ErrorModelSchema` | `src/models/api1-message-report400-error-model.ts` |
 
 ### getMessageReportDrilldown
 
-- **Signature**: `getMessageReportDrilldown(request: Message.GetMessageReportDrilldownRequest, options?: RequestOptions): ApiPromise<Api1MessageReportResponse1, Message.GetMessageReportDrilldownError>`
+- **Signature**: `getMessageReportDrilldown(request: Message.GetMessageReportDrilldownRequest, options?: RequestOptions): ApiPromise<Api1MessageReportResponseGetMessageReportDrilldown, Message.GetMessageReportDrilldownError>`
 - **Wire**: `GET /api/1/message/{id}/report/{drilldown}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Api1MessageReportResponse1`
+- **Returns**: `Api1MessageReportResponseGetMessageReportDrilldown`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Message.GetMessageReportDrilldownError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1MessageReport400Error1"` [400] `Api1MessageReport400Error1` · `"api1MessageReport404Error1"` [404] `Api1MessageReport404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1MessageReport400ErrorModel"` [400] `Api1MessageReport400ErrorModel` · `"api1MessageReport404ErrorGetMessageReportDrilldown"` [404] `Api1MessageReport404ErrorGetMessageReportDrilldown` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Message.GetMessageReportDrilldownRequest` (5):
 
@@ -142,9 +142,9 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MessageReportResponse1` | `api1MessageReportResponse1Schema` | `src/models/api1-message-report-response1.ts` |
-| `Api1MessageReport400Error1` | `api1MessageReport400Error1Schema` | `src/models/api1-message-report400-error1.ts` |
-| `Api1MessageReport404Error1` | `api1MessageReport404Error1Schema` | `src/models/api1-message-report404-error1.ts` |
+| `Api1MessageReportResponseGetMessageReportDrilldown` | `api1MessageReportResponseGetMessageReportDrilldownSchema` | `src/models/api1-message-report-response-get-message-report-drilldown.ts` |
+| `Api1MessageReport400ErrorModel` | `api1MessageReport400ErrorModelSchema` | `src/models/api1-message-report400-error-model.ts` |
+| `Api1MessageReport404ErrorGetMessageReportDrilldown` | `api1MessageReport404ErrorGetMessageReportDrilldownSchema` | `src/models/api1-message-report404-error-get-message-report-drilldown.ts` |
 
 ### resendAMessage
 
@@ -161,11 +161,11 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
 | `msgid` | `path` | `string` | yes |
-| `body` | `body` | `Api1MessageSendRequest1` | no |
+| `body` | `body` | `Api1MessageSendRequestResendAMessage` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MessageSendRequest1` | `api1MessageSendRequest1Schema` | `src/models/api1-message-send-request1.ts` |
+| `Api1MessageSendRequestResendAMessage` | `api1MessageSendRequestResendAMessageSchema` | `src/models/api1-message-send-request-resend-amessage.ts` |
 
 ### sendAMessage
 
@@ -204,9 +204,9 @@ Accessor: `client.message` · Source: `src/resources/message.ts` · 10 operation
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
 | `id` | `path` | `string` | yes |
-| `body` | `body` | `Api1MessageRequest1` | no |
+| `body` | `body` | `Api1MessageRequestUpdateTemplateOrDraftMessage` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1MessageRequest1` | `api1MessageRequest1Schema` | `src/models/api1-message-request1.ts` |
+| `Api1MessageRequestUpdateTemplateOrDraftMessage` | `api1MessageRequestUpdateTemplateOrDraftMessageSchema` | `src/models/api1-message-request-update-template-or-draft-message.ts` |
 

@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { source1Schema, type Source1 } from "./source1.js";
+import { sourceNewCustomFieldSchema, type SourceNewCustomField } from "./source-new-custom-field.js";
 
 export type NewCustomField = {
-  source?: Source1;
-  errorMessage?: Record<string, unknown>;
+  source?: SourceNewCustomField;
+  errorMessage?: unknown;
   /** @default 0 */
   statusCode?: number;
   objectId?: string;
@@ -16,8 +16,8 @@ export type NewCustomField = {
 
 export const newCustomFieldSchema: Schema<NewCustomField> = s.object<NewCustomField>(
   {
-    source: s.optional(s.lazy(() => source1Schema)),
-    errorMessage: s.optional(s.record(s.string(), s.unknown())),
+    source: s.optional(s.lazy(() => sourceNewCustomFieldSchema)),
+    errorMessage: s.optional(s.unknown()),
     statusCode: s.defaulted(s.int(), 0),
     objectId: s.optional(s.string()),
     isSuccess: s.defaulted(s.boolean(), true),

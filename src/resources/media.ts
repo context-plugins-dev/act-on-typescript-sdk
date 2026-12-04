@@ -15,30 +15,51 @@ import {
   type Api1MediaReportTimelineResponse,
 } from "../models/api1-media-report-timeline-response.js";
 import {
-  api1MediaReportTimeline400Error1Schema,
-  type Api1MediaReportTimeline400Error1,
-} from "../models/api1-media-report-timeline400-error1.js";
+  api1MediaReportTimeline400ErrorGetAMediaTimelineReportSchema,
+  type Api1MediaReportTimeline400ErrorGetAMediaTimelineReport,
+} from "../models/api1-media-report-timeline400-error-get-amedia-timeline-report.js";
 import {
   api1MediaReportViewsResponseSchema,
   type Api1MediaReportViewsResponse,
 } from "../models/api1-media-report-views-response.js";
 import {
-  api1MediaReportViews400Error1Schema,
-  type Api1MediaReportViews400Error1,
-} from "../models/api1-media-report-views400-error1.js";
+  api1MediaReportViews400ErrorGetAMediaViewReportSchema,
+  type Api1MediaReportViews400ErrorGetAMediaViewReport,
+} from "../models/api1-media-report-views400-error-get-amedia-view-report.js";
 import {
-  api1MediaReport400Error1Schema,
-  type Api1MediaReport400Error1,
-} from "../models/api1-media-report400-error1.js";
+  api1MediaReport400ErrorGetMediaReportSchema,
+  type Api1MediaReport400ErrorGetMediaReport,
+} from "../models/api1-media-report400-error-get-media-report.js";
+import {
+  api1MediaRequestAddAMediaFileSchema,
+  type Api1MediaRequestAddAMediaFile,
+} from "../models/api1-media-request-add-amedia-file.js";
 import { api1MediaRequestSchema, type Api1MediaRequest } from "../models/api1-media-request.js";
-import { api1MediaRequest1Schema, type Api1MediaRequest1 } from "../models/api1-media-request1.js";
+import {
+  api1MediaResponseDeleteAMediaObjectSchema,
+  type Api1MediaResponseDeleteAMediaObject,
+} from "../models/api1-media-response-delete-amedia-object.js";
+import {
+  api1MediaResponseGetMediaFileSchema,
+  type Api1MediaResponseGetMediaFile,
+} from "../models/api1-media-response-get-media-file.js";
+import {
+  api1MediaResponseWithStatusSchema,
+  type Api1MediaResponseWithStatus,
+} from "../models/api1-media-response-with-status.js";
 import { api1MediaResponseSchema, type Api1MediaResponse } from "../models/api1-media-response.js";
-import { api1MediaResponse1Schema, type Api1MediaResponse1 } from "../models/api1-media-response1.js";
-import { api1MediaResponse2Schema, type Api1MediaResponse2 } from "../models/api1-media-response2.js";
-import { api1MediaResponse3Schema, type Api1MediaResponse3 } from "../models/api1-media-response3.js";
-import { api1Media400Error1Schema, type Api1Media400Error1 } from "../models/api1-media400-error1.js";
-import { api1Media403Error1Schema, type Api1Media403Error1 } from "../models/api1-media403-error1.js";
-import { api1Media404Error1Schema, type Api1Media404Error1 } from "../models/api1-media404-error1.js";
+import {
+  api1Media400ErrorUpdateMediaFileSchema,
+  type Api1Media400ErrorUpdateMediaFile,
+} from "../models/api1-media400-error-update-media-file.js";
+import {
+  api1Media403ErrorAddAMediaFileSchema,
+  type Api1Media403ErrorAddAMediaFile,
+} from "../models/api1-media403-error-add-amedia-file.js";
+import {
+  api1Media404ErrorDeleteAMediaObjectSchema,
+  type Api1Media404ErrorDeleteAMediaObject,
+} from "../models/api1-media404-error-delete-amedia-object.js";
 import type { Servers } from "../servers.js";
 
 export class Media {
@@ -70,7 +91,7 @@ export class Media {
   addAMediaFile(
     request: Media.AddAMediaFileRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<Api1MediaResponse2, Media.AddAMediaFileError> {
+  ): ApiPromise<Api1MediaResponseWithStatus, Media.AddAMediaFileError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -82,11 +103,11 @@ export class Media {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1MediaRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1MediaRequestAddAMediaFileSchema)),
         },
       },
       {
-        success: { kind: "json", schema: api1MediaResponse2Schema },
+        success: { kind: "json", schema: api1MediaResponseWithStatusSchema },
         errorFactory: Media.AddAMediaFileError,
       },
       options,
@@ -111,7 +132,7 @@ export class Media {
   deleteAMediaObject(
     request: Media.DeleteAMediaObjectRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1MediaResponse3, Media.DeleteAMediaObjectError> {
+  ): ApiPromise<Api1MediaResponseDeleteAMediaObject, Media.DeleteAMediaObjectError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -123,7 +144,7 @@ export class Media {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1MediaResponse3Schema },
+        success: { kind: "json", schema: api1MediaResponseDeleteAMediaObjectSchema },
         errorFactory: Media.DeleteAMediaObjectError,
       },
       options,
@@ -221,7 +242,7 @@ export class Media {
   getMediaFile(
     request: Media.GetMediaFileRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1MediaResponse1, ApiError> {
+  ): ApiPromise<Api1MediaResponseGetMediaFile, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -233,7 +254,7 @@ export class Media {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1MediaResponse1Schema },
+        success: { kind: "json", schema: api1MediaResponseGetMediaFileSchema },
         errorFactory: ApiError,
       },
       options,
@@ -364,7 +385,7 @@ export class Media {
   updateMediaFile(
     request: Media.UpdateMediaFileRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1MediaResponse2, Media.UpdateMediaFileError> {
+  ): ApiPromise<Api1MediaResponseWithStatus, Media.UpdateMediaFileError> {
     return this.#rawClient.execute(
       {
         method: "PUT",
@@ -376,7 +397,7 @@ export class Media {
         body: { kind: "json", value: request.body, schema: s.optional(s.lazy(() => api1MediaRequestSchema)) },
       },
       {
-        success: { kind: "json", schema: api1MediaResponse2Schema },
+        success: { kind: "json", schema: api1MediaResponseWithStatusSchema },
         errorFactory: Media.UpdateMediaFileError,
       },
       options,
@@ -386,14 +407,20 @@ export class Media {
 
 export namespace Media {
   export type AddAMediaFileRequest = {
-    body?: Api1MediaRequest1;
+    body?: Api1MediaRequestAddAMediaFile;
   };
 
   export class AddAMediaFileError extends ApiError {
-    declare readonly payload: Declared<"api1Media403Error1", Api1Media403Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Media403ErrorAddAMediaFile", Api1Media403ErrorAddAMediaFile>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<AddAMediaFileError> = [
-      { on: 403, kind: "api1Media403Error1", decode: { kind: "json", schema: api1Media403Error1Schema } },
+      {
+        on: 403,
+        kind: "api1Media403ErrorAddAMediaFile",
+        decode: { kind: "json", schema: api1Media403ErrorAddAMediaFileSchema },
+      },
     ];
   }
 
@@ -403,10 +430,16 @@ export namespace Media {
   };
 
   export class DeleteAMediaObjectError extends ApiError {
-    declare readonly payload: Declared<"api1Media404Error1", Api1Media404Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Media404ErrorDeleteAMediaObject", Api1Media404ErrorDeleteAMediaObject>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteAMediaObjectError> = [
-      { on: 404, kind: "api1Media404Error1", decode: { kind: "json", schema: api1Media404Error1Schema } },
+      {
+        on: 404,
+        kind: "api1Media404ErrorDeleteAMediaObject",
+        decode: { kind: "json", schema: api1Media404ErrorDeleteAMediaObjectSchema },
+      },
     ];
   }
 
@@ -417,14 +450,17 @@ export namespace Media {
 
   export class GetAMediaTimelineReportError extends ApiError {
     declare readonly payload:
-      | Declared<"api1MediaReportTimeline400Error1", Api1MediaReportTimeline400Error1>
+      | Declared<
+          "api1MediaReportTimeline400ErrorGetAMediaTimelineReport",
+          Api1MediaReportTimeline400ErrorGetAMediaTimelineReport
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetAMediaTimelineReportError> = [
       {
         on: 400,
-        kind: "api1MediaReportTimeline400Error1",
-        decode: { kind: "json", schema: api1MediaReportTimeline400Error1Schema },
+        kind: "api1MediaReportTimeline400ErrorGetAMediaTimelineReport",
+        decode: { kind: "json", schema: api1MediaReportTimeline400ErrorGetAMediaTimelineReportSchema },
       },
     ];
   }
@@ -436,14 +472,17 @@ export namespace Media {
 
   export class GetAMediaViewReportError extends ApiError {
     declare readonly payload:
-      | Declared<"api1MediaReportViews400Error1", Api1MediaReportViews400Error1>
+      | Declared<
+          "api1MediaReportViews400ErrorGetAMediaViewReport",
+          Api1MediaReportViews400ErrorGetAMediaViewReport
+        >
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetAMediaViewReportError> = [
       {
         on: 400,
-        kind: "api1MediaReportViews400Error1",
-        decode: { kind: "json", schema: api1MediaReportViews400Error1Schema },
+        kind: "api1MediaReportViews400ErrorGetAMediaViewReport",
+        decode: { kind: "json", schema: api1MediaReportViews400ErrorGetAMediaViewReportSchema },
       },
     ];
   }
@@ -464,13 +503,15 @@ export namespace Media {
   };
 
   export class GetMediaReportError extends ApiError {
-    declare readonly payload: Declared<"api1MediaReport400Error1", Api1MediaReport400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1MediaReport400ErrorGetMediaReport", Api1MediaReport400ErrorGetMediaReport>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetMediaReportError> = [
       {
         on: 400,
-        kind: "api1MediaReport400Error1",
-        decode: { kind: "json", schema: api1MediaReport400Error1Schema },
+        kind: "api1MediaReport400ErrorGetMediaReport",
+        decode: { kind: "json", schema: api1MediaReport400ErrorGetMediaReportSchema },
       },
     ];
   }
@@ -482,10 +523,16 @@ export namespace Media {
   };
 
   export class UpdateMediaFileError extends ApiError {
-    declare readonly payload: Declared<"api1Media400Error1", Api1Media400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1Media400ErrorUpdateMediaFile", Api1Media400ErrorUpdateMediaFile>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateMediaFileError> = [
-      { on: 400, kind: "api1Media400Error1", decode: { kind: "json", schema: api1Media400Error1Schema } },
+      {
+        on: 400,
+        kind: "api1Media400ErrorUpdateMediaFile",
+        decode: { kind: "json", schema: api1Media400ErrorUpdateMediaFileSchema },
+      },
     ];
   }
 }

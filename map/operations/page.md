@@ -58,7 +58,7 @@ Accessor: `client.page` · Source: `src/resources/page.ts` · 5 operations · Re
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `Api1PageReportResponse`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Page.GetLandingPageReportError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1PageReport400Error1"` [400] `Api1PageReport400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1PageReport400ErrorGetLandingPageReport"` [400] `Api1PageReport400ErrorGetLandingPageReport` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Page.GetLandingPageReportRequest` (1):
 
@@ -69,7 +69,7 @@ Accessor: `client.page` · Source: `src/resources/page.ts` · 5 operations · Re
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1PageReportResponse` | `api1PageReportResponseSchema` | `src/models/api1-page-report-response.ts` |
-| `Api1PageReport400Error1` | `api1PageReport400Error1Schema` | `src/models/api1-page-report400-error1.ts` |
+| `Api1PageReport400ErrorGetLandingPageReport` | `api1PageReport400ErrorGetLandingPageReportSchema` | `src/models/api1-page-report400-error-get-landing-page-report.ts` |
 
 ### getLandingPageUrls
 

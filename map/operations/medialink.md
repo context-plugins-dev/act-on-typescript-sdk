@@ -15,7 +15,7 @@ Accessor: `client.medialink` · Source: `src/resources/medialink.ts` · 1 operat
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `unknown` — a bare `application/json` unknown; the success type *is* the unknown
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Medialink.AddAMediaLinkError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Medialink400Error1"` [400] `Api1Medialink400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Medialink400ErrorAddAMediaLink"` [400] `Api1Medialink400ErrorAddAMediaLink` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Medialink.AddAMediaLinkRequest` (1):
 
@@ -26,5 +26,5 @@ Accessor: `client.medialink` · Source: `src/resources/medialink.ts` · 1 operat
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1MedialinkRequest` | `api1MedialinkRequestSchema` | `src/models/api1-medialink-request.ts` |
-| `Api1Medialink400Error1` | `api1Medialink400Error1Schema` | `src/models/api1-medialink400-error1.ts` |
+| `Api1Medialink400ErrorAddAMediaLink` | `api1Medialink400ErrorAddAMediaLinkSchema` | `src/models/api1-medialink400-error-add-amedia-link.ts` |
 

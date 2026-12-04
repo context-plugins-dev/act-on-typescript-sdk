@@ -15,7 +15,7 @@ Accessor: `client.image` · Source: `src/resources/image.ts` · 5 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `unknown` — a bare `application/json` unknown; the success type *is* the unknown
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Image.AddAnImageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Image400Error1"` [400] `Api1Image400Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Image400ErrorAddAnImage"` [400] `Api1Image400ErrorAddAnImage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Image.AddAnImageRequest` (1):
 
@@ -26,18 +26,18 @@ Accessor: `client.image` · Source: `src/resources/image.ts` · 5 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Api1ImageRequest` | `api1ImageRequestSchema` | `src/models/api1-image-request.ts` |
-| `Api1Image400Error1` | `api1Image400Error1Schema` | `src/models/api1-image400-error1.ts` |
+| `Api1Image400ErrorAddAnImage` | `api1Image400ErrorAddAnImageSchema` | `src/models/api1-image400-error-add-an-image.ts` |
 
 ### deleteAnImage
 
-- **Signature**: `deleteAnImage(request: Image.DeleteAnImageRequest, options?: RequestOptions): ApiPromise<Api1ImageResponse2, Image.DeleteAnImageError>`
+- **Signature**: `deleteAnImage(request: Image.DeleteAnImageRequest, options?: RequestOptions): ApiPromise<Api1ImageResponseDeleteAnImage, Image.DeleteAnImageError>`
 - **Wire**: `DELETE /api/1/image/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `Api1ImageResponse2`
+- **Returns**: `Api1ImageResponseDeleteAnImage`
 - **Error**: `ActOnError` with `kind: "api"`, an instance of `Image.DeleteAnImageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"api1Image404Error1"` [404] `Api1Image404Error1` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"api1Image404ErrorDeleteAnImage"` [404] `Api1Image404ErrorDeleteAnImage` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Image.DeleteAnImageRequest` (1):
 
@@ -47,16 +47,16 @@ Accessor: `client.image` · Source: `src/resources/image.ts` · 5 operations · 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1ImageResponse2` | `api1ImageResponse2Schema` | `src/models/api1-image-response2.ts` |
-| `Api1Image404Error1` | `api1Image404Error1Schema` | `src/models/api1-image404-error1.ts` |
+| `Api1ImageResponseDeleteAnImage` | `api1ImageResponseDeleteAnImageSchema` | `src/models/api1-image-response-delete-an-image.ts` |
+| `Api1Image404ErrorDeleteAnImage` | `api1Image404ErrorDeleteAnImageSchema` | `src/models/api1-image404-error-delete-an-image.ts` |
 
 ### getAnImage
 
-- **Signature**: `getAnImage(request: Image.GetAnImageRequest, options?: RequestOptions): ApiPromise<Api1ImageResponse1, ApiError>`
+- **Signature**: `getAnImage(request: Image.GetAnImageRequest, options?: RequestOptions): ApiPromise<Api1ImageResponseGetAnImage, ApiError>`
 - **Wire**: `GET /api/1/image/{id}`
 - **Auth**: `sec0`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Api1ImageResponse1`
+- **Returns**: `Api1ImageResponseGetAnImage`
 - **Error**: `ActOnError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Image.GetAnImageRequest` (1):
@@ -67,7 +67,7 @@ Accessor: `client.image` · Source: `src/resources/image.ts` · 5 operations · 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1ImageResponse1` | `api1ImageResponse1Schema` | `src/models/api1-image-response1.ts` |
+| `Api1ImageResponseGetAnImage` | `api1ImageResponseGetAnImageSchema` | `src/models/api1-image-response-get-an-image.ts` |
 
 ### getImageList
 
@@ -97,9 +97,9 @@ Accessor: `client.image` · Source: `src/resources/image.ts` · 5 operations · 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
 | `id` | `path` | `string` | yes |
-| `body` | `body` | `Api1ImageRequest1` | no |
+| `body` | `body` | `Api1ImageRequestUpdateAnImage` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Api1ImageRequest1` | `api1ImageRequest1Schema` | `src/models/api1-image-request1.ts` |
+| `Api1ImageRequestUpdateAnImage` | `api1ImageRequestUpdateAnImageSchema` | `src/models/api1-image-request-update-an-image.ts` |
 

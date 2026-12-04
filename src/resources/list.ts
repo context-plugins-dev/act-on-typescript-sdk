@@ -12,30 +12,39 @@ import {
   type Api1ListOptoutRequest,
 } from "../models/api1-list-optout-request.js";
 import {
+  api1ListRecordResponseAddAContactSchema,
+  type Api1ListRecordResponseAddAContact,
+} from "../models/api1-list-record-response-add-acontact.js";
+import {
+  api1ListRecordResponseDeleteRecordsFromAListSchema,
+  type Api1ListRecordResponseDeleteRecordsFromAList,
+} from "../models/api1-list-record-response-delete-records-from-alist.js";
+import {
   api1ListRecordResponseSchema,
   type Api1ListRecordResponse,
 } from "../models/api1-list-record-response.js";
 import {
-  api1ListRecordResponse2Schema,
-  type Api1ListRecordResponse2,
-} from "../models/api1-list-record-response2.js";
+  api1ListRecord400ErrorModelSchema,
+  type Api1ListRecord400ErrorModel,
+} from "../models/api1-list-record400-error-model.js";
 import {
-  api1ListRecordResponse4Schema,
-  type Api1ListRecordResponse4,
-} from "../models/api1-list-record-response4.js";
-import {
-  api1ListRecord400Error1Schema,
-  type Api1ListRecord400Error1,
-} from "../models/api1-list-record400-error1.js";
+  api1ListRequestUpdateOrMergeAListSchema,
+  type Api1ListRequestUpdateOrMergeAList,
+} from "../models/api1-list-request-update-or-merge-alist.js";
 import { api1ListRequestSchema, type Api1ListRequest } from "../models/api1-list-request.js";
-import { api1ListRequest1Schema, type Api1ListRequest1 } from "../models/api1-list-request1.js";
-import { api1ListResponseSchema, type Api1ListResponse } from "../models/api1-list-response.js";
-import { api1ListResponse1Schema, type Api1ListResponse1 } from "../models/api1-list-response1.js";
 import {
-  api1ListStatus400Error1Schema,
-  type Api1ListStatus400Error1,
-} from "../models/api1-list-status400-error1.js";
-import { api1ListResponse2Schema, type Api1ListResponse2 } from "../models/unions/api1-list-response2.js";
+  api1ListResponseUpdateOrMergeAListSchema,
+  type Api1ListResponseUpdateOrMergeAList,
+} from "../models/api1-list-response-update-or-merge-alist.js";
+import { api1ListResponseSchema, type Api1ListResponse } from "../models/api1-list-response.js";
+import {
+  api1ListStatus400ErrorGetListUploadStatusSchema,
+  type Api1ListStatus400ErrorGetListUploadStatus,
+} from "../models/api1-list-status400-error-get-list-upload-status.js";
+import {
+  api1ListResponseUpdateOrMergeAListOneOfSchema,
+  type Api1ListResponseUpdateOrMergeAListOneOf,
+} from "../models/unions/api1-list-response-update-or-merge-alist-one-of.js";
 import {
   api1ListStatusResponseSchema,
   type Api1ListStatusResponse,
@@ -71,7 +80,7 @@ export class List {
   addAContact(
     request: List.AddAContactRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1ListRecordResponse4, List.AddAContactError> {
+  ): ApiPromise<Api1ListRecordResponseAddAContact, List.AddAContactError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -86,7 +95,7 @@ export class List {
         },
       },
       {
-        success: { kind: "json", schema: api1ListRecordResponse4Schema },
+        success: { kind: "json", schema: api1ListRecordResponseAddAContactSchema },
         errorFactory: List.AddAContactError,
       },
       options,
@@ -222,7 +231,7 @@ export class List {
   deleteRecordsFromAList(
     request: List.DeleteRecordsFromAListRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1ListRecordResponse2, ApiError> {
+  ): ApiPromise<Api1ListRecordResponseDeleteRecordsFromAList, ApiError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -234,7 +243,7 @@ export class List {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: api1ListRecordResponse2Schema },
+        success: { kind: "json", schema: api1ListRecordResponseDeleteRecordsFromAListSchema },
         errorFactory: ApiError,
       },
       options,
@@ -820,7 +829,7 @@ export class List {
   updateOrMergeAList(
     request: List.UpdateOrMergeAListRequest,
     options?: RequestOptions,
-  ): ApiPromise<Api1ListResponse1, List.UpdateOrMergeAListError> {
+  ): ApiPromise<Api1ListResponseUpdateOrMergeAList, List.UpdateOrMergeAListError> {
     return this.#rawClient.execute(
       {
         method: "PUT",
@@ -829,10 +838,14 @@ export class List {
         pathParams: [{ name: "listid", value: request.listid, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: s.optional(s.lazy(() => api1ListRequest1Schema)) },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: s.optional(s.lazy(() => api1ListRequestUpdateOrMergeAListSchema)),
+        },
       },
       {
-        success: { kind: "json", schema: api1ListResponse1Schema },
+        success: { kind: "json", schema: api1ListResponseUpdateOrMergeAListSchema },
         errorFactory: List.UpdateOrMergeAListError,
       },
       options,
@@ -916,13 +929,15 @@ export namespace List {
   };
 
   export class DeleteAContactError extends ApiError {
-    declare readonly payload: Declared<"api1ListRecord400Error1", Api1ListRecord400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1ListRecord400ErrorModel", Api1ListRecord400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<DeleteAContactError> = [
       {
         on: 400,
-        kind: "api1ListRecord400Error1",
-        decode: { kind: "json", schema: api1ListRecord400Error1Schema },
+        kind: "api1ListRecord400ErrorModel",
+        decode: { kind: "json", schema: api1ListRecord400ErrorModelSchema },
       },
     ];
   }
@@ -1002,13 +1017,15 @@ export namespace List {
   };
 
   export class GetContactRecordError extends ApiError {
-    declare readonly payload: Declared<"api1ListRecord400Error1", Api1ListRecord400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1ListRecord400ErrorModel", Api1ListRecord400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetContactRecordError> = [
       {
         on: 400,
-        kind: "api1ListRecord400Error1",
-        decode: { kind: "json", schema: api1ListRecord400Error1Schema },
+        kind: "api1ListRecord400ErrorModel",
+        decode: { kind: "json", schema: api1ListRecord400ErrorModelSchema },
       },
     ];
   }
@@ -1049,13 +1066,15 @@ export namespace List {
   };
 
   export class GetListUploadStatusError extends ApiError {
-    declare readonly payload: Declared<"api1ListStatus400Error1", Api1ListStatus400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1ListStatus400ErrorGetListUploadStatus", Api1ListStatus400ErrorGetListUploadStatus>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<GetListUploadStatusError> = [
       {
         on: 400,
-        kind: "api1ListStatus400Error1",
-        decode: { kind: "json", schema: api1ListStatus400Error1Schema },
+        kind: "api1ListStatus400ErrorGetListUploadStatus",
+        decode: { kind: "json", schema: api1ListStatus400ErrorGetListUploadStatusSchema },
       },
     ];
   }
@@ -1117,13 +1136,15 @@ export namespace List {
   };
 
   export class UpdateAContactByRecordIdError extends ApiError {
-    declare readonly payload: Declared<"api1ListRecord400Error1", Api1ListRecord400Error1> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1ListRecord400ErrorModel", Api1ListRecord400ErrorModel>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateAContactByRecordIdError> = [
       {
         on: 400,
-        kind: "api1ListRecord400Error1",
-        decode: { kind: "json", schema: api1ListRecord400Error1Schema },
+        kind: "api1ListRecord400ErrorModel",
+        decode: { kind: "json", schema: api1ListRecord400ErrorModelSchema },
       },
     ];
   }
@@ -1134,14 +1155,20 @@ export namespace List {
 
   export type UpdateOrMergeAListRequest = {
     listid: string;
-    body?: Api1ListRequest1;
+    body?: Api1ListRequestUpdateOrMergeAList;
   };
 
   export class UpdateOrMergeAListError extends ApiError {
-    declare readonly payload: Declared<"api1ListResponse2", Api1ListResponse2> | Undeclared;
+    declare readonly payload:
+      | Declared<"api1ListResponseUpdateOrMergeAListOneOf", Api1ListResponseUpdateOrMergeAListOneOf>
+      | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateOrMergeAListError> = [
-      { on: 400, kind: "api1ListResponse2", decode: { kind: "json", schema: api1ListResponse2Schema } },
+      {
+        on: 400,
+        kind: "api1ListResponseUpdateOrMergeAListOneOf",
+        decode: { kind: "json", schema: api1ListResponseUpdateOrMergeAListOneOfSchema },
+      },
     ];
   }
 

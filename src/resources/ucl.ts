@@ -42,17 +42,17 @@ import {
   type UclV2ImportContactsResponse,
 } from "../models/ucl-v2-import-contacts-response.js";
 import {
-  uclV2ImportContacts400Error1Schema,
-  type UclV2ImportContacts400Error1,
-} from "../models/ucl-v2-import-contacts400-error1.js";
+  uclV2ImportContacts400ErrorImportContactsSchema,
+  type UclV2ImportContacts400ErrorImportContacts,
+} from "../models/ucl-v2-import-contacts400-error-import-contacts.js";
+import {
+  uclV2ImportDefinitionRequestUpdateAnImportDefinitionSchema,
+  type UclV2ImportDefinitionRequestUpdateAnImportDefinition,
+} from "../models/ucl-v2-import-definition-request-update-an-import-definition.js";
 import {
   uclV2ImportDefinitionRequestSchema,
   type UclV2ImportDefinitionRequest,
 } from "../models/ucl-v2-import-definition-request.js";
-import {
-  uclV2ImportDefinitionRequest1Schema,
-  type UclV2ImportDefinitionRequest1,
-} from "../models/ucl-v2-import-definition-request1.js";
 import {
   uclV2ImportDefinitionResponseSchema,
   type UclV2ImportDefinitionResponse,
@@ -62,27 +62,30 @@ import {
   type UclV2ImportStatusResponse,
 } from "../models/ucl-v2-import-status-response.js";
 import {
+  uclV2SchemaFieldRequestUpdateFielddefinitionSchema,
+  type UclV2SchemaFieldRequestUpdateFielddefinition,
+} from "../models/ucl-v2-schema-field-request-update-fielddefinition.js";
+import {
   uclV2SchemaFieldRequestSchema,
   type UclV2SchemaFieldRequest,
 } from "../models/ucl-v2-schema-field-request.js";
 import {
-  uclV2SchemaFieldRequest1Schema,
-  type UclV2SchemaFieldRequest1,
-} from "../models/ucl-v2-schema-field-request1.js";
+  uclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentSchema,
+  type UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment,
+} from "../models/ucl-v2-segment-contacts-request-remove-contacts-from-direct-select-segment.js";
 import {
   uclV2SegmentContactsRequestSchema,
   type UclV2SegmentContactsRequest,
 } from "../models/ucl-v2-segment-contacts-request.js";
 import {
-  uclV2SegmentContactsRequest1Schema,
-  type UclV2SegmentContactsRequest1,
-} from "../models/ucl-v2-segment-contacts-request1.js";
-import {
   uclV2SegmentExternalIdContactsRequestSchema,
   type UclV2SegmentExternalIdContactsRequest,
 } from "../models/ucl-v2-segment-external-id-contacts-request.js";
+import {
+  uclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedSchema,
+  type UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated,
+} from "../models/ucl-v2-segment-request-update-segment-if-its-adirect-select-segment-only-the-name-can-be-updated.js";
 import { uclV2SegmentRequestSchema, type UclV2SegmentRequest } from "../models/ucl-v2-segment-request.js";
-import { uclV2SegmentRequest1Schema, type UclV2SegmentRequest1 } from "../models/ucl-v2-segment-request1.js";
 import { uclV2SegmentResponseSchema, type UclV2SegmentResponse } from "../models/ucl-v2-segment-response.js";
 import {
   uclV2UclV2ImportContactsResponseSchema,
@@ -1552,7 +1555,9 @@ export class Ucl {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => uclV2SegmentContactsRequest1Schema)),
+          schema: s.optional(
+            s.lazy(() => uclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentSchema),
+          ),
         },
       },
       {
@@ -1720,7 +1725,7 @@ export class Ucl {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => uclV2ImportDefinitionRequest1Schema)),
+          schema: s.optional(s.lazy(() => uclV2ImportDefinitionRequestUpdateAnImportDefinitionSchema)),
         },
       },
       {
@@ -1903,7 +1908,7 @@ export class Ucl {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => uclV2SchemaFieldRequest1Schema)),
+          schema: s.optional(s.lazy(() => uclV2SchemaFieldRequestUpdateFielddefinitionSchema)),
         },
       },
       {
@@ -1947,7 +1952,11 @@ export class Ucl {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => uclV2SegmentRequest1Schema)),
+          schema: s.optional(
+            s.lazy(() =>
+              uclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedSchema,
+            ),
+          ),
         },
       },
       {
@@ -2796,7 +2805,7 @@ export namespace Ucl {
 
   export class ImportContactsError extends ApiError {
     declare readonly payload:
-      | Declared<"uclV2ImportContacts400Error1", UclV2ImportContacts400Error1>
+      | Declared<"uclV2ImportContacts400ErrorImportContacts", UclV2ImportContacts400ErrorImportContacts>
       | Declared<"error401", unknown>
       | Declared<"error403", unknown>
       | Declared<"error413", unknown>
@@ -2807,8 +2816,8 @@ export namespace Ucl {
     static readonly errors: ErrorDecoders<ImportContactsError> = [
       {
         on: 400,
-        kind: "uclV2ImportContacts400Error1",
-        decode: { kind: "json", schema: uclV2ImportContacts400Error1Schema },
+        kind: "uclV2ImportContacts400ErrorImportContacts",
+        decode: { kind: "json", schema: uclV2ImportContacts400ErrorImportContactsSchema },
       },
       { on: 401, kind: "error401", decode: { kind: "json", schema: s.unknown() } },
       { on: 403, kind: "error403", decode: { kind: "json", schema: s.unknown() } },
@@ -2823,7 +2832,7 @@ export namespace Ucl {
     accountId: string;
     /** The Act-On segment Id for this request */
     segmentId: string;
-    body?: UclV2SegmentContactsRequest1;
+    body?: UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment;
   };
 
   export class RemoveContactsFromDirectSelectSegmentError extends ApiError {
@@ -2912,7 +2921,7 @@ export namespace Ucl {
     accountId: number;
     /** The Id of the import definition to update */
     importDefinitionId: string;
-    body?: UclV2ImportDefinitionRequest1;
+    body?: UclV2ImportDefinitionRequestUpdateAnImportDefinition;
   };
 
   export class UpdateAnImportDefinitionError extends ApiError {
@@ -3003,7 +3012,7 @@ export namespace Ucl {
     accountId: string;
     /** The fieldId of the field to update */
     fieldId: string;
-    body?: UclV2SchemaFieldRequest1;
+    body?: UclV2SchemaFieldRequestUpdateFielddefinition;
   };
 
   export class UpdateFielddefinitionError extends ApiError {
@@ -3025,7 +3034,7 @@ export namespace Ucl {
     accountId: string;
     /** The Act-On segment Id for this request */
     segmentId: string;
-    body?: UclV2SegmentRequest1;
+    body?: UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated;
   };
 
   export class UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError extends ApiError {

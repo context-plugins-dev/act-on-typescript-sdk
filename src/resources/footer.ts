@@ -5,8 +5,11 @@ import type { RequestOptions } from "../core/api-request.js";
 import type { RawClient } from "../core/raw-client.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  api1FooterRequestAddANewFooterSchema,
+  type Api1FooterRequestAddANewFooter,
+} from "../models/api1-footer-request-add-anew-footer.js";
 import { api1FooterRequestSchema, type Api1FooterRequest } from "../models/api1-footer-request.js";
-import { api1FooterRequest1Schema, type Api1FooterRequest1 } from "../models/api1-footer-request1.js";
 import type { Servers } from "../servers.js";
 
 export class Footer {
@@ -54,7 +57,7 @@ export class Footer {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => api1FooterRequest1Schema)),
+          schema: s.optional(s.lazy(() => api1FooterRequestAddANewFooterSchema)),
         },
       },
       {
@@ -214,7 +217,7 @@ export class Footer {
 
 export namespace Footer {
   export type AddANewFooterRequest = {
-    body?: Api1FooterRequest1;
+    body?: Api1FooterRequestAddANewFooter;
   };
 
   export type DeleteAFooterRequest = {

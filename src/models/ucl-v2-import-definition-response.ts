@@ -1,9 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { data1Schema, type Data1 } from "./data1.js";
+import {
+  dataUclV2ImportDefinitionResponseSchema,
+  type DataUclV2ImportDefinitionResponse,
+} from "./data-ucl-v2-import-definition-response.js";
 
 export type UclV2ImportDefinitionResponse = {
-  data?: Data1;
+  data?: DataUclV2ImportDefinitionResponse;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -11,7 +14,7 @@ export type UclV2ImportDefinitionResponse = {
 export const uclV2ImportDefinitionResponseSchema: Schema<UclV2ImportDefinitionResponse> =
   s.object<UclV2ImportDefinitionResponse>(
     {
-      data: s.optional(s.lazy(() => data1Schema)),
+      data: s.optional(s.lazy(() => dataUclV2ImportDefinitionResponseSchema)),
     },
     { additionalProperties: s.json() },
   );

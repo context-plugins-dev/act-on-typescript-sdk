@@ -2864,7 +2864,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body?</code> | <code>[Api1FooterRequest1](src/models/api1-footer-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1FooterRequestAddANewFooter](src/models/api1-footer-request-add-anew-footer.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3553,7 +3553,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body?</code> | <code>[Api1HeaderRequest1](src/models/api1-header-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1HeaderRequestAddAHeader](src/models/api1-header-request-add-aheader.ts)</code> | - |
 
 </dd>
 </dl>
@@ -4018,7 +4018,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteAnImage(request: Image.DeleteAnImageRequest, options?: RequestOptions): ApiPromise&lt;Api1ImageResponse2, Image.DeleteAnImageError&gt;</code></summary>
+<summary><code>deleteAnImage(request: Image.DeleteAnImageRequest, options?: RequestOptions): ApiPromise&lt;Api1ImageResponseDeleteAnImage, Image.DeleteAnImageError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4041,7 +4041,7 @@ Delete an image (by id) from your account. To obtain a list of all images in the
 ```ts
 try {
   const response = await client.image.deleteAnImage({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1ImageResponse2
+  // TODO: Handle 'response' of type Api1ImageResponseDeleteAnImage
 } catch (err) {
   // TODO: Handle 'err' of type Image.DeleteAnImageError, discriminated with 'err.payload.kind'
 }
@@ -4059,7 +4059,7 @@ try {
 const result = await client.image.deleteAnImage({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1ImageResponse2
+  // TODO: Use 'result.value' of type Api1ImageResponseDeleteAnImage
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4087,12 +4087,12 @@ if (result.ok) {
 
 **Direct**: `await client.image.deleteAnImage(request)`
 
-- **OnSuccess**: <code>[Api1ImageResponse2](src/models/api1-image-response2.ts)</code>
+- **OnSuccess**: <code>[Api1ImageResponseDeleteAnImage](src/models/api1-image-response-delete-an-image.ts)</code>
 - **OnError**: throws <code>[Image.DeleteAnImageError](src/resources/image.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.image.deleteAnImage(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ImageResponse2, Image.DeleteAnImageError&gt;</code>, with `result.value` of type <code>[Api1ImageResponse2](src/models/api1-image-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ImageResponseDeleteAnImage, Image.DeleteAnImageError&gt;</code>, with `result.value` of type <code>[Api1ImageResponseDeleteAnImage](src/models/api1-image-response-delete-an-image.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4106,7 +4106,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getAnImage(request: Image.GetAnImageRequest, options?: RequestOptions): ApiPromise&lt;Api1ImageResponse1, ApiError&gt;</code></summary>
+<summary><code>getAnImage(request: Image.GetAnImageRequest, options?: RequestOptions): ApiPromise&lt;Api1ImageResponseGetAnImage, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4129,7 +4129,7 @@ Get the image, specified by Act-On id, from the account. To obtain a list of all
 ```ts
 try {
   const response = await client.image.getAnImage({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1ImageResponse1
+  // TODO: Handle 'response' of type Api1ImageResponseGetAnImage
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -4147,7 +4147,7 @@ try {
 const result = await client.image.getAnImage({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1ImageResponse1
+  // TODO: Use 'result.value' of type Api1ImageResponseGetAnImage
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -4175,12 +4175,12 @@ if (result.ok) {
 
 **Direct**: `await client.image.getAnImage(request)`
 
-- **OnSuccess**: <code>[Api1ImageResponse1](src/models/api1-image-response1.ts)</code>
+- **OnSuccess**: <code>[Api1ImageResponseGetAnImage](src/models/api1-image-response-get-an-image.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.image.getAnImage(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ImageResponse1, ApiError&gt;</code>, with `result.value` of type <code>[Api1ImageResponse1](src/models/api1-image-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ImageResponseGetAnImage, ApiError&gt;</code>, with `result.value` of type <code>[Api1ImageResponseGetAnImage](src/models/api1-image-response-get-an-image.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4328,7 +4328,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Specify the ID of the image |
-| <code>body?</code> | <code>[Api1ImageRequest1](src/models/api1-image-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1ImageRequestUpdateAnImage](src/models/api1-image-request-update-an-image.ts)</code> | - |
 
 </dd>
 </dl>
@@ -4363,7 +4363,7 @@ if (result.ok) {
 > Source: [List](src/resources/list.ts)
 
 <details>
-<summary><code>addAContact(request: List.AddAContactRequest, options?: RequestOptions): ApiPromise&lt;Api1ListRecordResponse4, List.AddAContactError&gt;</code></summary>
+<summary><code>addAContact(request: List.AddAContactRequest, options?: RequestOptions): ApiPromise&lt;Api1ListRecordResponseAddAContact, List.AddAContactError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4386,7 +4386,7 @@ Add a contact record to the specified list.
 ```ts
 try {
   const response = await client.list.addAContact({ listid: "some example string" });
-  // TODO: Handle 'response' of type Api1ListRecordResponse4
+  // TODO: Handle 'response' of type Api1ListRecordResponseAddAContact
 } catch (err) {
   // TODO: Handle 'err' of type List.AddAContactError, discriminated with 'err.payload.kind'
 }
@@ -4404,7 +4404,7 @@ try {
 const result = await client.list.addAContact({ listid: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1ListRecordResponse4
+  // TODO: Use 'result.value' of type Api1ListRecordResponseAddAContact
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4433,12 +4433,12 @@ if (result.ok) {
 
 **Direct**: `await client.list.addAContact(request)`
 
-- **OnSuccess**: <code>[Api1ListRecordResponse4](src/models/api1-list-record-response4.ts)</code>
+- **OnSuccess**: <code>[Api1ListRecordResponseAddAContact](src/models/api1-list-record-response-add-acontact.ts)</code>
 - **OnError**: throws <code>[List.AddAContactError](src/resources/list.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.list.addAContact(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListRecordResponse4, List.AddAContactError&gt;</code>, with `result.value` of type <code>[Api1ListRecordResponse4](src/models/api1-list-record-response4.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListRecordResponseAddAContact, List.AddAContactError&gt;</code>, with `result.value` of type <code>[Api1ListRecordResponseAddAContact](src/models/api1-list-record-response-add-acontact.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4722,7 +4722,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteRecordsFromAList(request: List.DeleteRecordsFromAListRequest, options?: RequestOptions): ApiPromise&lt;Api1ListRecordResponse2, ApiError&gt;</code></summary>
+<summary><code>deleteRecordsFromAList(request: List.DeleteRecordsFromAListRequest, options?: RequestOptions): ApiPromise&lt;Api1ListRecordResponseDeleteRecordsFromAList, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4745,7 +4745,7 @@ Delete multiple records from the specified list.
 ```ts
 try {
   const response = await client.list.deleteRecordsFromAList({ listid: "some example string" });
-  // TODO: Handle 'response' of type Api1ListRecordResponse2
+  // TODO: Handle 'response' of type Api1ListRecordResponseDeleteRecordsFromAList
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -4763,7 +4763,7 @@ try {
 const result = await client.list.deleteRecordsFromAList({ listid: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1ListRecordResponse2
+  // TODO: Use 'result.value' of type Api1ListRecordResponseDeleteRecordsFromAList
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -4792,12 +4792,12 @@ if (result.ok) {
 
 **Direct**: `await client.list.deleteRecordsFromAList(request)`
 
-- **OnSuccess**: <code>[Api1ListRecordResponse2](src/models/api1-list-record-response2.ts)</code>
+- **OnSuccess**: <code>[Api1ListRecordResponseDeleteRecordsFromAList](src/models/api1-list-record-response-delete-records-from-alist.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.list.deleteRecordsFromAList(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListRecordResponse2, ApiError&gt;</code>, with `result.value` of type <code>[Api1ListRecordResponse2](src/models/api1-list-record-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListRecordResponseDeleteRecordsFromAList, ApiError&gt;</code>, with `result.value` of type <code>[Api1ListRecordResponseDeleteRecordsFromAList](src/models/api1-list-record-response-delete-records-from-alist.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6081,7 +6081,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateOrMergeAList(request: List.UpdateOrMergeAListRequest, options?: RequestOptions): ApiPromise&lt;Api1ListResponse1, List.UpdateOrMergeAListError&gt;</code></summary>
+<summary><code>updateOrMergeAList(request: List.UpdateOrMergeAListRequest, options?: RequestOptions): ApiPromise&lt;Api1ListResponseUpdateOrMergeAList, List.UpdateOrMergeAListError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6104,7 +6104,7 @@ Update or Merge to an existing Act-On list.
 ```ts
 try {
   const response = await client.list.updateOrMergeAList({ listid: "some example string" });
-  // TODO: Handle 'response' of type Api1ListResponse1
+  // TODO: Handle 'response' of type Api1ListResponseUpdateOrMergeAList
 } catch (err) {
   // TODO: Handle 'err' of type List.UpdateOrMergeAListError, discriminated with 'err.payload.kind'
 }
@@ -6122,7 +6122,7 @@ try {
 const result = await client.list.updateOrMergeAList({ listid: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1ListResponse1
+  // TODO: Use 'result.value' of type Api1ListResponseUpdateOrMergeAList
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6139,7 +6139,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>listid</code> | <code>string</code> | - |
-| <code>body?</code> | <code>[Api1ListRequest1](src/models/api1-list-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1ListRequestUpdateOrMergeAList](src/models/api1-list-request-update-or-merge-alist.ts)</code> | - |
 
 </dd>
 </dl>
@@ -6151,12 +6151,12 @@ if (result.ok) {
 
 **Direct**: `await client.list.updateOrMergeAList(request)`
 
-- **OnSuccess**: <code>[Api1ListResponse1](src/models/api1-list-response1.ts)</code>
+- **OnSuccess**: <code>[Api1ListResponseUpdateOrMergeAList](src/models/api1-list-response-update-or-merge-alist.ts)</code>
 - **OnError**: throws <code>[List.UpdateOrMergeAListError](src/resources/list.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.list.updateOrMergeAList(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListResponse1, List.UpdateOrMergeAListError&gt;</code>, with `result.value` of type <code>[Api1ListResponse1](src/models/api1-list-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1ListResponseUpdateOrMergeAList, List.UpdateOrMergeAListError&gt;</code>, with `result.value` of type <code>[Api1ListResponseUpdateOrMergeAList](src/models/api1-list-response-update-or-merge-alist.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6269,7 +6269,7 @@ if (result.ok) {
 > Source: [Logo](src/resources/logo.ts)
 
 <details>
-<summary><code>addALogo(request?: Logo.AddALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponse1, Logo.AddALogoError&gt;</code></summary>
+<summary><code>addALogo(request?: Logo.AddALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponseWithStatus, Logo.AddALogoError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6292,7 +6292,7 @@ Add a logo image file or URL to your account.
 ```ts
 try {
   const response = await client.logo.addALogo();
-  // TODO: Handle 'response' of type Api1LogoResponse1
+  // TODO: Handle 'response' of type Api1LogoResponseWithStatus
 } catch (err) {
   // TODO: Handle 'err' of type Logo.AddALogoError, discriminated with 'err.payload.kind'
 }
@@ -6310,7 +6310,7 @@ try {
 const result = await client.logo.addALogo().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1LogoResponse1
+  // TODO: Use 'result.value' of type Api1LogoResponseWithStatus
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6338,12 +6338,12 @@ if (result.ok) {
 
 **Direct**: `await client.logo.addALogo(request)`
 
-- **OnSuccess**: <code>[Api1LogoResponse1](src/models/api1-logo-response1.ts)</code>
+- **OnSuccess**: <code>[Api1LogoResponseWithStatus](src/models/api1-logo-response-with-status.ts)</code>
 - **OnError**: throws <code>[Logo.AddALogoError](src/resources/logo.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.logo.addALogo(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponse1, Logo.AddALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponse1](src/models/api1-logo-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponseWithStatus, Logo.AddALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponseWithStatus](src/models/api1-logo-response-with-status.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6357,7 +6357,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteALogo(request: Logo.DeleteALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponse4, Logo.DeleteALogoError&gt;</code></summary>
+<summary><code>deleteALogo(request: Logo.DeleteALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponseDeleteALogo, Logo.DeleteALogoError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6380,7 +6380,7 @@ Delete the specified logo from your account.
 ```ts
 try {
   const response = await client.logo.deleteALogo({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1LogoResponse4
+  // TODO: Handle 'response' of type Api1LogoResponseDeleteALogo
 } catch (err) {
   // TODO: Handle 'err' of type Logo.DeleteALogoError, discriminated with 'err.payload.kind'
 }
@@ -6398,7 +6398,7 @@ try {
 const result = await client.logo.deleteALogo({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1LogoResponse4
+  // TODO: Use 'result.value' of type Api1LogoResponseDeleteALogo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6426,12 +6426,12 @@ if (result.ok) {
 
 **Direct**: `await client.logo.deleteALogo(request)`
 
-- **OnSuccess**: <code>[Api1LogoResponse4](src/models/api1-logo-response4.ts)</code>
+- **OnSuccess**: <code>[Api1LogoResponseDeleteALogo](src/models/api1-logo-response-delete-alogo.ts)</code>
 - **OnError**: throws <code>[Logo.DeleteALogoError](src/resources/logo.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.logo.deleteALogo(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponse4, Logo.DeleteALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponse4](src/models/api1-logo-response4.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponseDeleteALogo, Logo.DeleteALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponseDeleteALogo](src/models/api1-logo-response-delete-alogo.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6445,7 +6445,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getALogo(request: Logo.GetALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponse2, Logo.GetALogoError&gt;</code></summary>
+<summary><code>getALogo(request: Logo.GetALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponseGetALogo, Logo.GetALogoError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6468,7 +6468,7 @@ Gets the specified logo from your account.
 ```ts
 try {
   const response = await client.logo.getALogo({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1LogoResponse2
+  // TODO: Handle 'response' of type Api1LogoResponseGetALogo
 } catch (err) {
   // TODO: Handle 'err' of type Logo.GetALogoError, discriminated with 'err.payload.kind'
 }
@@ -6486,7 +6486,7 @@ try {
 const result = await client.logo.getALogo({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1LogoResponse2
+  // TODO: Use 'result.value' of type Api1LogoResponseGetALogo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6514,12 +6514,12 @@ if (result.ok) {
 
 **Direct**: `await client.logo.getALogo(request)`
 
-- **OnSuccess**: <code>[Api1LogoResponse2](src/models/api1-logo-response2.ts)</code>
+- **OnSuccess**: <code>[Api1LogoResponseGetALogo](src/models/api1-logo-response-get-alogo.ts)</code>
 - **OnError**: throws <code>[Logo.GetALogoError](src/resources/logo.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.logo.getALogo(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponse2, Logo.GetALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponse2](src/models/api1-logo-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponseGetALogo, Logo.GetALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponseGetALogo](src/models/api1-logo-response-get-alogo.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6609,7 +6609,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateALogo(request: Logo.UpdateALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponse1, Logo.UpdateALogoError&gt;</code></summary>
+<summary><code>updateALogo(request: Logo.UpdateALogoRequest, options?: RequestOptions): ApiPromise&lt;Api1LogoResponseWithStatus, Logo.UpdateALogoError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6632,7 +6632,7 @@ Updates the information for an existing logo in your logo repository.
 ```ts
 try {
   const response = await client.logo.updateALogo({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1LogoResponse1
+  // TODO: Handle 'response' of type Api1LogoResponseWithStatus
 } catch (err) {
   // TODO: Handle 'err' of type Logo.UpdateALogoError, discriminated with 'err.payload.kind'
 }
@@ -6650,7 +6650,7 @@ try {
 const result = await client.logo.updateALogo({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1LogoResponse1
+  // TODO: Use 'result.value' of type Api1LogoResponseWithStatus
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6667,7 +6667,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Specify the ID of the logo |
-| <code>body?</code> | <code>[Api1LogoRequest1](src/models/api1-logo-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1LogoRequestUpdateALogo](src/models/api1-logo-request-update-alogo.ts)</code> | - |
 
 </dd>
 </dl>
@@ -6679,12 +6679,12 @@ if (result.ok) {
 
 **Direct**: `await client.logo.updateALogo(request)`
 
-- **OnSuccess**: <code>[Api1LogoResponse1](src/models/api1-logo-response1.ts)</code>
+- **OnSuccess**: <code>[Api1LogoResponseWithStatus](src/models/api1-logo-response-with-status.ts)</code>
 - **OnError**: throws <code>[Logo.UpdateALogoError](src/resources/logo.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.logo.updateALogo(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponse1, Logo.UpdateALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponse1](src/models/api1-logo-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1LogoResponseWithStatus, Logo.UpdateALogoError&gt;</code>, with `result.value` of type <code>[Api1LogoResponseWithStatus](src/models/api1-logo-response-with-status.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6702,7 +6702,7 @@ if (result.ok) {
 > Source: [Media](src/resources/media.ts)
 
 <details>
-<summary><code>addAMediaFile(request?: Media.AddAMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponse2, Media.AddAMediaFileError&gt;</code></summary>
+<summary><code>addAMediaFile(request?: Media.AddAMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponseWithStatus, Media.AddAMediaFileError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6725,7 +6725,7 @@ Add a media file to your account.
 ```ts
 try {
   const response = await client.media.addAMediaFile();
-  // TODO: Handle 'response' of type Api1MediaResponse2
+  // TODO: Handle 'response' of type Api1MediaResponseWithStatus
 } catch (err) {
   // TODO: Handle 'err' of type Media.AddAMediaFileError, discriminated with 'err.payload.kind'
 }
@@ -6743,7 +6743,7 @@ try {
 const result = await client.media.addAMediaFile().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1MediaResponse2
+  // TODO: Use 'result.value' of type Api1MediaResponseWithStatus
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6759,7 +6759,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body?</code> | <code>[Api1MediaRequest1](src/models/api1-media-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1MediaRequestAddAMediaFile](src/models/api1-media-request-add-amedia-file.ts)</code> | - |
 
 </dd>
 </dl>
@@ -6771,12 +6771,12 @@ if (result.ok) {
 
 **Direct**: `await client.media.addAMediaFile(request)`
 
-- **OnSuccess**: <code>[Api1MediaResponse2](src/models/api1-media-response2.ts)</code>
+- **OnSuccess**: <code>[Api1MediaResponseWithStatus](src/models/api1-media-response-with-status.ts)</code>
 - **OnError**: throws <code>[Media.AddAMediaFileError](src/resources/media.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.media.addAMediaFile(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponse2, Media.AddAMediaFileError&gt;</code>, with `result.value` of type <code>[Api1MediaResponse2](src/models/api1-media-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponseWithStatus, Media.AddAMediaFileError&gt;</code>, with `result.value` of type <code>[Api1MediaResponseWithStatus](src/models/api1-media-response-with-status.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -6790,7 +6790,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteAMediaObject(request: Media.DeleteAMediaObjectRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponse3, Media.DeleteAMediaObjectError&gt;</code></summary>
+<summary><code>deleteAMediaObject(request: Media.DeleteAMediaObjectRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponseDeleteAMediaObject, Media.DeleteAMediaObjectError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -6813,7 +6813,7 @@ Delete a media file from your account.
 ```ts
 try {
   const response = await client.media.deleteAMediaObject({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1MediaResponse3
+  // TODO: Handle 'response' of type Api1MediaResponseDeleteAMediaObject
 } catch (err) {
   // TODO: Handle 'err' of type Media.DeleteAMediaObjectError, discriminated with 'err.payload.kind'
 }
@@ -6831,7 +6831,7 @@ try {
 const result = await client.media.deleteAMediaObject({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1MediaResponse3
+  // TODO: Use 'result.value' of type Api1MediaResponseDeleteAMediaObject
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -6859,12 +6859,12 @@ if (result.ok) {
 
 **Direct**: `await client.media.deleteAMediaObject(request)`
 
-- **OnSuccess**: <code>[Api1MediaResponse3](src/models/api1-media-response3.ts)</code>
+- **OnSuccess**: <code>[Api1MediaResponseDeleteAMediaObject](src/models/api1-media-response-delete-amedia-object.ts)</code>
 - **OnError**: throws <code>[Media.DeleteAMediaObjectError](src/resources/media.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.media.deleteAMediaObject(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponse3, Media.DeleteAMediaObjectError&gt;</code>, with `result.value` of type <code>[Api1MediaResponse3](src/models/api1-media-response3.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponseDeleteAMediaObject, Media.DeleteAMediaObjectError&gt;</code>, with `result.value` of type <code>[Api1MediaResponseDeleteAMediaObject](src/models/api1-media-response-delete-amedia-object.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -7054,7 +7054,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getMediaFile(request: Media.GetMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponse1, ApiError&gt;</code></summary>
+<summary><code>getMediaFile(request: Media.GetMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponseGetMediaFile, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -7077,7 +7077,7 @@ Gets a path to the specified media file that was previously added to your accoun
 ```ts
 try {
   const response = await client.media.getMediaFile({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1MediaResponse1
+  // TODO: Handle 'response' of type Api1MediaResponseGetMediaFile
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -7095,7 +7095,7 @@ try {
 const result = await client.media.getMediaFile({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1MediaResponse1
+  // TODO: Use 'result.value' of type Api1MediaResponseGetMediaFile
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -7123,12 +7123,12 @@ if (result.ok) {
 
 **Direct**: `await client.media.getMediaFile(request)`
 
-- **OnSuccess**: <code>[Api1MediaResponse1](src/models/api1-media-response1.ts)</code>
+- **OnSuccess**: <code>[Api1MediaResponseGetMediaFile](src/models/api1-media-response-get-media-file.ts)</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.media.getMediaFile(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponse1, ApiError&gt;</code>, with `result.value` of type <code>[Api1MediaResponse1](src/models/api1-media-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponseGetMediaFile, ApiError&gt;</code>, with `result.value` of type <code>[Api1MediaResponseGetMediaFile](src/models/api1-media-response-get-media-file.ts)</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -7394,7 +7394,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateMediaFile(request: Media.UpdateMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponse2, Media.UpdateMediaFileError&gt;</code></summary>
+<summary><code>updateMediaFile(request: Media.UpdateMediaFileRequest, options?: RequestOptions): ApiPromise&lt;Api1MediaResponseWithStatus, Media.UpdateMediaFileError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -7417,7 +7417,7 @@ Update/replace an existing media file in your account.
 ```ts
 try {
   const response = await client.media.updateMediaFile({ id: "some example string" });
-  // TODO: Handle 'response' of type Api1MediaResponse2
+  // TODO: Handle 'response' of type Api1MediaResponseWithStatus
 } catch (err) {
   // TODO: Handle 'err' of type Media.UpdateMediaFileError, discriminated with 'err.payload.kind'
 }
@@ -7435,7 +7435,7 @@ try {
 const result = await client.media.updateMediaFile({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1MediaResponse2
+  // TODO: Use 'result.value' of type Api1MediaResponseWithStatus
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -7464,12 +7464,12 @@ if (result.ok) {
 
 **Direct**: `await client.media.updateMediaFile(request)`
 
-- **OnSuccess**: <code>[Api1MediaResponse2](src/models/api1-media-response2.ts)</code>
+- **OnSuccess**: <code>[Api1MediaResponseWithStatus](src/models/api1-media-response-with-status.ts)</code>
 - **OnError**: throws <code>[Media.UpdateMediaFileError](src/resources/media.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.media.updateMediaFile(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponse2, Media.UpdateMediaFileError&gt;</code>, with `result.value` of type <code>[Api1MediaResponse2](src/models/api1-media-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MediaResponseWithStatus, Media.UpdateMediaFileError&gt;</code>, with `result.value` of type <code>[Api1MediaResponseWithStatus](src/models/api1-media-response-with-status.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -8116,7 +8116,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getMessageReportDrilldown(request: Message.GetMessageReportDrilldownRequest, options?: RequestOptions): ApiPromise&lt;Api1MessageReportResponse1, Message.GetMessageReportDrilldownError&gt;</code></summary>
+<summary><code>getMessageReportDrilldown(request: Message.GetMessageReportDrilldownRequest, options?: RequestOptions): ApiPromise&lt;Api1MessageReportResponseGetMessageReportDrilldown, Message.GetMessageReportDrilldownError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -8142,7 +8142,7 @@ try {
     id: "some example string",
     drilldown: "some example string",
   });
-  // TODO: Handle 'response' of type Api1MessageReportResponse1
+  // TODO: Handle 'response' of type Api1MessageReportResponseGetMessageReportDrilldown
 } catch (err) {
   // TODO: Handle 'err' of type Message.GetMessageReportDrilldownError, discriminated with 'err.payload.kind'
 }
@@ -8162,7 +8162,7 @@ const result = await client.message
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Api1MessageReportResponse1
+  // TODO: Use 'result.value' of type Api1MessageReportResponseGetMessageReportDrilldown
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -8194,12 +8194,12 @@ if (result.ok) {
 
 **Direct**: `await client.message.getMessageReportDrilldown(request)`
 
-- **OnSuccess**: <code>[Api1MessageReportResponse1](src/models/api1-message-report-response1.ts)</code>
+- **OnSuccess**: <code>[Api1MessageReportResponseGetMessageReportDrilldown](src/models/api1-message-report-response-get-message-report-drilldown.ts)</code>
 - **OnError**: throws <code>[Message.GetMessageReportDrilldownError](src/resources/message.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.message.getMessageReportDrilldown(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MessageReportResponse1, Message.GetMessageReportDrilldownError&gt;</code>, with `result.value` of type <code>[Api1MessageReportResponse1](src/models/api1-message-report-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Api1MessageReportResponseGetMessageReportDrilldown, Message.GetMessageReportDrilldownError&gt;</code>, with `result.value` of type <code>[Api1MessageReportResponseGetMessageReportDrilldown](src/models/api1-message-report-response-get-message-report-drilldown.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[ActOnError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -8271,7 +8271,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>msgid</code> | <code>string</code> | Specify the ID of the previously sent message. |
-| <code>body?</code> | <code>[Api1MessageSendRequest1](src/models/api1-message-send-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1MessageSendRequestResendAMessage](src/models/api1-message-send-request-resend-amessage.ts)</code> | - |
 
 </dd>
 </dl>
@@ -8449,7 +8449,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Specify the ID of the template or draft message |
-| <code>body?</code> | <code>[Api1MessageRequest1](src/models/api1-message-request1.ts)</code> | - |
+| <code>body?</code> | <code>[Api1MessageRequestUpdateTemplateOrDraftMessage](src/models/api1-message-request-update-template-or-draft-message.ts)</code> | - |
 
 </dd>
 </dl>
@@ -10060,7 +10060,11 @@ if (result.ok) {
 try {
   const response = await client.ucl.createASegment({
     accountId: 1,
-    body: { name: "DS Segment Name", parentId: "l-unified-contacts", type: Type2.DirectSelect },
+    body: {
+      name: "DS Segment Name",
+      parentId: "l-unified-contacts",
+      type: TypeUclV2SegmentRequest.DirectSelect,
+    },
   });
   // TODO: Handle 'response' of type UclV2SegmentResponse
 } catch (err) {
@@ -10080,7 +10084,11 @@ try {
 const result = await client.ucl
   .createASegment({
     accountId: 1,
-    body: { name: "DS Segment Name", parentId: "l-unified-contacts", type: Type2.DirectSelect },
+    body: {
+      name: "DS Segment Name",
+      parentId: "l-unified-contacts",
+      type: TypeUclV2SegmentRequest.DirectSelect,
+    },
   })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
@@ -12831,7 +12839,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>accountId</code> | <code>string</code> | The Act-On account Id for this request |
 | <code>segmentId</code> | <code>string</code> | The Act-On segment Id for this request |
-| <code>body?</code> | <code>[UclV2SegmentContactsRequest1](src/models/ucl-v2-segment-contacts-request1.ts)</code> | - |
+| <code>body?</code> | <code>[UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment](src/models/ucl-v2-segment-contacts-request-remove-contacts-from-direct-select-segment.ts)</code> | - |
 
 </dd>
 </dl>
@@ -12878,7 +12886,7 @@ try {
     accountId: "some example string",
     segmentId: "some example string",
     email: "some example string",
-    policy: "some example string",
+    policy: "OLDEST_CONTACT",
   });
   // TODO: Handle 'response' of type Record<string, unknown>
 } catch (err) {
@@ -12900,7 +12908,7 @@ const result = await client.ucl
     accountId: "some example string",
     segmentId: "some example string",
     email: "some example string",
-    policy: "some example string",
+    policy: "OLDEST_CONTACT",
   })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
@@ -13188,7 +13196,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>accountId</code> | <code>number</code> | The Act-On account Id for this request |
 | <code>importDefinitionId</code> | <code>string</code> | The Id of the import definition to update |
-| <code>body?</code> | <code>[UclV2ImportDefinitionRequest1](src/models/ucl-v2-import-definition-request1.ts)</code> | - |
+| <code>body?</code> | <code>[UclV2ImportDefinitionRequestUpdateAnImportDefinition](src/models/ucl-v2-import-definition-request-update-an-import-definition.ts)</code> | - |
 
 </dd>
 </dl>
@@ -13540,7 +13548,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>accountId</code> | <code>string</code> | The Act-On account Id for this request |
 | <code>fieldId</code> | <code>string</code> | The fieldId of the field to update |
-| <code>body?</code> | <code>[UclV2SchemaFieldRequest1](src/models/ucl-v2-schema-field-request1.ts)</code> | - |
+| <code>body?</code> | <code>[UclV2SchemaFieldRequestUpdateFielddefinition](src/models/ucl-v2-schema-field-request-update-fielddefinition.ts)</code> | - |
 
 </dd>
 </dl>
@@ -13628,7 +13636,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>accountId</code> | <code>string</code> | The Act-On account Id for this request |
 | <code>segmentId</code> | <code>string</code> | The Act-On segment Id for this request |
-| <code>body?</code> | <code>[UclV2SegmentRequest1](src/models/ucl-v2-segment-request1.ts)</code> | - |
+| <code>body?</code> | <code>[UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated](src/models/ucl-v2-segment-request-update-segment-if-its-adirect-select-segment-only-the-name-can-be-updated.ts)</code> | - |
 
 </dd>
 </dl>

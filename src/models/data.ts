@@ -7,7 +7,7 @@ export type Data = {
   /** @default 0 */
   importDefinitionId?: number;
   importStatus?: string;
-  errorMessage?: Record<string, unknown>;
+  errorMessage?: unknown;
   /** @default 0 */
   submittedCount?: number;
   /** @default 0 */
@@ -30,7 +30,7 @@ export const dataSchema: Schema<Data> = s.object<Data>(
     importId: s.optional(s.string()),
     importDefinitionId: s.defaulted(s.int(), 0),
     importStatus: s.optional(s.string()),
-    errorMessage: s.optional(s.record(s.string(), s.unknown())),
+    errorMessage: s.optional(s.unknown()),
     submittedCount: s.defaulted(s.int(), 0),
     unsubmittedCount: s.defaulted(s.int(), 0),
     createdCount: s.defaulted(s.int(), 0),
